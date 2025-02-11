@@ -2,7 +2,7 @@
 
 # Analysis with cell segmentation
 
-# Analysis with foci/ts (cluster) detection
+# Analysis with foci/transcription sites (cluster) detection
 
 # Using several mono-channel images for segmentation
 
