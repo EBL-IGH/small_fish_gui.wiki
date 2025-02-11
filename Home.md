@@ -1,4 +1,4 @@
-# Small Fish GUI
+# Welcome to Small Fish GUI wiki
 
  --> present + citations
 
