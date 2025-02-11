@@ -1,10 +1,10 @@
-# Napari
+# 1. Napari
 
 ## Tips for Napari
 
 ## Known problem using Napari
 
-# Segmentation
+# 2. Segmentation
 
 ## Napari interface
 
@@ -16,7 +16,7 @@
 
 ### Loading masks into Small Fish
 
-# Detection
+# 3. Detection
 
 ## Adding removing spots
 
