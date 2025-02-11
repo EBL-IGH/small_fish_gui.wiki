@@ -13,6 +13,8 @@ pip install small_fish_gui
 ```
 <b> (Recommended) </b> Results visualisation is achieved through *Napari* which you can install with :
 
-```bash
+```
 pip install napari[all]
 ```
+
+# Setting up your GPU
