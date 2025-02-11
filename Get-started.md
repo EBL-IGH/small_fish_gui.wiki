@@ -1,9 +1,9 @@
-# First analysis example
+# 1. First analysis example
 
-# Analysis with cell segmentation
+# 2. Analysis with cell segmentation
 
-# Analysis with foci/transcription sites (cluster detection)
+# 3. Analysis with foci/transcription sites (cluster detection)
 
-# Using several mono-channel images for segmentation
+# 4. Using several mono-channel images for segmentation
 
-# Analysis without cytoplasm marker
+# 5. Analysis without cytoplasm marker
