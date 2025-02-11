@@ -6,7 +6,7 @@
 3. [User interface][interface]
 4. [Data Handling][data]
 5. [Segmentation][seg]
-6. [Measurements&Quantification][measures]
+6. [Measurements][measures]
 7. [Detection][detection]
 8. [Co-localization][coloc]
 9. [Batch mode][batch]
