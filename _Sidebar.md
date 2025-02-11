@@ -6,10 +6,11 @@
 3. [User interface][interface]
 4. [Data Handling][data]
 5. [Segmentation][seg]
-6. [Detection][detection]
-7. [Co-localization][coloc]
-8. [Batch mode][batch]
-9. [Materials][mat]
+6. [Measurements&Quantification][measures]
+7. [Detection][detection]
+8. [Co-localization][coloc]
+9. [Batch mode][batch]
+10. [Materials][mat]
 
 [home]: https://github.com/2Echoes/small_fish_gui/wiki/Home
 [inst]: https://github.com/2Echoes/small_fish_gui/wiki/Installation
@@ -21,6 +22,6 @@
 [seg]: https://github.com/2Echoes/small_fish_gui/wiki/Segmentation
 [interface]: https://github.com/2Echoes/small_fish_gui/wiki/User-interface
 [mat]: https://github.com/2Echoes/small_fish_gui/wiki/Materials
-
+[measures]: https://github.com/2Echoes/small_fish_gui/wiki/Measurement-&-Quantification
 
 
