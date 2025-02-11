@@ -1,6 +1,5 @@
-# My menu
 * [Home][home]
-* [Technical documentation][techdocs]
-* [User manual][usermanual]
+* [Introduction][intro]
 
 [home]: https://github.com/2Echoes/small_fish_gui/wiki/Home
+[intro]: https://github.com/2Echoes/small_fish_gui/wiki/Installation
