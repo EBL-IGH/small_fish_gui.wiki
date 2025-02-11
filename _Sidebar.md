@@ -1,14 +1,14 @@
 # Table of content
 
-1. [Home][home]
-2. [Installation][inst]
-3. [Get started][gstarted]
-4. [User interface][interface]
-5. [Data Handling][data]
-6. [Segmentation][seg]
-7. [Detection][detection]
-8. [Co-localization][coloc]
-9. [Batch mode][batch]
+* [Home][home]
+1. [Installation][inst]
+2. [Get started][gstarted]
+3. [User interface][interface]
+4. [Data Handling][data]
+5. [Segmentation][seg]
+6. [Detection][detection]
+7. [Co-localization][coloc]
+8. [Batch mode][batch]
 
 [home]: https://github.com/2Echoes/small_fish_gui/wiki/Home
 [inst]: https://github.com/2Echoes/small_fish_gui/wiki/Installation
