@@ -78,7 +78,7 @@ Small Fish provides additional quantification by discriminating spots forming cl
 
 The idea for this algorithm is that each point having more than **min spot number** spots in its surrounding (**cluster_size**) is labelled as a core point and its surrounding spots as **directly reachable** points. All directly reachable points are checked to see if they fit the neighbouring spot condition too. In such a case they become core points allowing the cluster to grow. Spots that are not assigned to clusters are called **outliers**. 
 
-In Small Fish all **core** and **directly reachable** points are considered as **clustered spots** and **outliers** as **free spots**. If you are using the clustering feature is it recommended to use the [Dense region deconvolution algorithm](#dense-region-deconvolution) as well. 
+In Small Fish all **core** and **directly reachable** points are considered as **clustered spots** and **outliers** as **free spots**. If you are using the clustering feature is it recommended to use the [dense region deconvolution algorithm](#2-dense-region-deconvolution) as well. 
 
 **TODO : ADD ILLUSTRATION**
 
