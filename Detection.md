@@ -90,4 +90,6 @@ In Small Fish all **core** and **directly reachable** points are considered as *
 # 4. Subpixel fitting
 
 # 5. How Napari handles spot/cluster modification
+
+[a relative link](/Home)
 --> link user interface page
