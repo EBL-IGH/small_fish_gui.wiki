@@ -1,4 +1,6 @@
-*Segmentation is performed using the cellpose convolutional neural network published in Nature (**citation)**.* To improve performance user can retrain cellpose to fit its data. To segment cytoplasm auto-fluorescence from fish signal is sufficient most of the time.
+*Segmentation is performed using the cellpose convolutional neural network published in Nature (**citation)**.* 
+
+To improve performance user can retrain cellpose to fit its data. To segment cytoplasm auto-fluorescence from fish signal is sufficient most of the time.
 
 # 1. How Small Fish uses Cellpose for segmentation
 
