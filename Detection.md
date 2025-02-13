@@ -4,7 +4,7 @@
 
 To detect single molecule a **LoG threshold** based algorithm is performed. Users can use **3 parameters** to impact spot detection : **threshold**, **threshold penalty**, and **spot_size**.
 
-## Algorithm
+## Detection algorithm
 
 Fluorescent single molecules appears on FISH images as bright, most often tiny, spots, the idea of this algorithm is to detection variation of intensity spread of the **spot_size** parameter distance. 
 
@@ -17,7 +17,7 @@ For each single molecule pixel coordinates are passed down to the software as th
 
 *Note that it is only on the image resulting from the 3 filters that the threshold is applied meaning that the threshold value should NOT be based on original intensity values.*
 
-This algorithm can have really good performance given that you are willing to use a user set threshold though regions with a high density of spot such as transcription site or foci may yield only one or two detected spot due to the maximal filter. To adress this issue a dense region deconvolution algorithm can be used, see section *3.* .
+This algorithm can have really good performance given that you are willing to use a user set threshold though regions with a high density of spot such as transcription site or foci may yield only one or two detected spot due to the maximal filter. To adress this issue a dense region deconvolution algorithm can be used, [see section *2*](#2-Dense-region-deconvolution) .
 
 ## Automatic threshold
 
@@ -31,13 +31,13 @@ Logically the curve is always decreasing and should hit a critical threshold whe
 
 **TODO : Check if select inflexion points of lowest threshold or based on derivative value**
 
-## Parameters
+## Detection parameters
 
 * **spot size** : Expected size of single molecule in **nanometers** (zyx). This parameter is used to compute Gaussian blur and maximal filter kernel sizes. For diffraction limited spots, the same value as the voxel size can be used. Note that it is possible to use a value lower than the voxel size but will make the algorithm much more sensible to noise, in case the the spot size is too low, the software will return an error.
 
-* **threshold** : Threshold value used **AFTER** application of detection filters (see above). If not threshold is set (blank space) an automatic threshold will be set (see above).
+* **threshold** : Threshold value used **AFTER** application of detection filters ([see above](#detection-algorithm)). If not threshold is set (blank space) an automatic threshold will be set ([see above](#automatic-threshold)).
 
-* **threshold penalty** : Multiplicative factor applied only in case of using the automatic threshold. If blank set to 1.
+* **threshold penalty** : Multiplicative factor applied **only** when using automatic threshold. If blank set to 1.
 
 * **LoG kernel size** : **TODO**
 
@@ -45,14 +45,47 @@ Logically the curve is always decreasing and should hit a critical threshold whe
 
 # 2. Dense region deconvolution
 
-If your image has dense bright regions the spot dection algorithm might yield an underestimated number of spots because of the size of the maximul filter (see [section 1](#1-single-molecule-detection)). In such a case you can use this algorithm to compute a more accurate estimation of single molecule numbers in dense regions.
+If your image has dense bright regions the spot dection algorithm might yield an underestimated number of spots because of the size of the maximul filter ([see section 1](#1-single-molecule-detection)). In such a case you can use this algorithm to compute a more accurate estimation of single molecule numbers in dense regions. This algorithm is based on the detected spots and  3 user defined parameters : **alpha**, **beta**, **gamma**.
 
 ## Algorithm
 
+The aim of this algorithm is to get a more accurate estimation of single molecule number by fitting Gaussian spots into the intensity signal of the image. 
+
+First of all a Gaussian blur is applied to the image according to the **gamma** parameter removing noise and setting spatial scale accordingly.
+
+To get the fitting parameters a **reference spot** is computed as the **alpha**-percentile of the spot distribution by default the median spot is taken as the reference spot (**i.e.** : alpha = 0.5)
+
+**INSERT REFERENCE SPOT IMAGE**
+
+Then bright regions are detected as regions with at least 4 connected pixel above an intensity threshold. This threshold is defined with : 
+
+**Threshold = beta x median_intensity**  With *median_intesity* being the actual median intensity independently of **alpha** value.
+
+The algorithm will then try to compute more accurate estimation of single number in those bright regions by reconstructing the original signal using only the reference spot. At each iteration the algorithm will add one spot randomly in the bright region and compute a distance measure between the reconstructed and the original signal. As soon as this distance measure starts decreasing the last added spot will be removed and all the new spots are kept for the software quantification.
+
+**TODO : ADD HOW DISTANCE IS COMPUTED**
+
 ## Parameters
 
+* **alpha** : Percentile for reference spot selection, float between 0 and 1.
+* **beta** : Penalty for bright region detection, is applied as a multiplicative factor of the median spot intensity.
+* **gamma** : Kernel size (px) of the Gaussian blur applied before dense regions deconvolution is performed.
+* **deconvolution kernel** : **TODO**
 
 # 3. Density-based clustering algorithm for cluster detection
+
+Small Fish provides additional quantification by discriminating spots forming clusters from "free" spots. The cluster detection is based on well described **D**ensity **B**ased **S**patial **C**lustering of **A**pplications with **N**oise. (**DBSCAN**) (**add citations**) and uses the **sklearn** package implementation. The user needs to give 2 parameters for this algorithm : **cluster size** and **min spot number**.
+
+The idea for this algorithm is that each point having more than **min spot number** spots in its surrounding (**cluster_size**) is labelled as a core point and its surrounding spots as **directly reachable** points. All directly reachable points are checked to see if they fit the neighbouring spot condition too. In such a case they become core points allowing the cluster to grow. Spots that are not assigned to clusters are called **outliers**. 
+
+In Small Fish all **core** and **directly reachable** points are considered as **clustered spots** and **outliers** as **free spots**. If you are using the clustering feature is it recommended to use the [Dense region deconvolution algorithm](#dense-region-deconvolution) as well. 
+
+**TODO : ADD ILLUSTRATION**
+
+## Clustering parameters
+
+* **cluster_size** : Expected size of a cluster in nanometers.
+* **min spot number** : Minimum number of spot that must be found in neighborhood  for a spot to be considered a core point
 
 # 4. Subpixel fitting
 
