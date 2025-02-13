@@ -91,5 +91,4 @@ In Small Fish all **core** and **directly reachable** points are considered as *
 
 # 5. How Napari handles spot/cluster modification
 
-See [User Interface](https://github.com/2Echoes/small_fish_gui/wiki/User_interface/) section.
---> link user interface page
+See [user Interface](https://github.com/2Echoes/small_fish_gui/wiki/User-interface/) section.
