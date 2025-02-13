@@ -4,7 +4,7 @@
 
 To detect single molecule a **LoG threshold** based algorithm is performed. Users can use **3 parameters** to impact spot detection : **threshold**, **threshold penalty**, and **spot_size**.
 
-## Algorithm idea
+## Algorithm
 
 Fluorescent single molecules appears on FISH images as bright, most often tiny, spots, the idea of this algorithm is to detection variation of intensity spread of the **spot_size** parameter distance. 
 
@@ -31,7 +31,7 @@ Logically the curve is always decreasing and should hit a critical threshold whe
 
 **TODO : Check if select inflexion points of lowest threshold or based on derivative value**
 
-## Parameters effect 
+## Parameters
 
 * **spot size** : Expected size of single molecule in **nanometers** (zyx). This parameter is used to compute Gaussian blur and maximal filter kernel sizes. For diffraction limited spots, the same value as the voxel size can be used. Note that it is possible to use a value lower than the voxel size but will make the algorithm much more sensible to noise, in case the the spot size is too low, the software will return an error.
 
@@ -39,7 +39,18 @@ Logically the curve is always decreasing and should hit a critical threshold whe
 
 * **threshold penalty** : Multiplicative factor applied only in case of using the automatic threshold. If blank set to 1.
 
-# 2. Algorithm for dense region deconvolution
+* **LoG kernel size** : **TODO**
+
+* **minimum distance** : **TODO**
+
+# 2. Dense region deconvolution
+
+If your image has dense bright regions the spot dection algorithm might yield an underestimated number of spots because of the size of the maximul filter (see [section 1](#1). In such a case you can use this algorithm to compute a more accurate estimation of single molecule numbers in dense regions.
+
+## Algorithm
+
+## Parameters
+
 
 # 3. Density-based clustering algorithm for cluster detection
 
