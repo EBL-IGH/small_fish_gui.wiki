@@ -45,7 +45,7 @@ Logically the curve is always decreasing and should hit a critical threshold whe
 
 # 2. Dense region deconvolution
 
-If your image has dense bright regions the spot dection algorithm might yield an underestimated number of spots because of the size of the maximul filter (see [section 1](#1.-single-molecule-detection)). In such a case you can use this algorithm to compute a more accurate estimation of single molecule numbers in dense regions.
+If your image has dense bright regions the spot dection algorithm might yield an underestimated number of spots because of the size of the maximul filter (see [section 1](#1-single-molecule-detection)). In such a case you can use this algorithm to compute a more accurate estimation of single molecule numbers in dense regions.
 
 ## Algorithm
 
