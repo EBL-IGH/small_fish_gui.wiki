@@ -14,9 +14,15 @@ Since [detection](https://github.com/2Echoes/small_fish_gui/wiki/Detection/) is 
 
 ### Details of interaction with cellpose
 
-For nuclei segmentation only one image is passed to cellpose for prediction meaning that the 'optional channel' that can be used for prediction is left empty. When user computes as well the cytoplasm mask Small Fish will ***always*** pass the image used for nuclei segmentation as the 'optional channel' image for the cytoplasm prediction. Consequently ***when using a user trained model*** for cytoplasm prediction you will need to train the model ***with this optional channel being the nuclei image***.
+For nuclei segmentation only one image is passed to cellpose for prediction meaning that the cellpose native 'optional channel' that can be used to help prediction is left empty. When user computes as well the cytoplasm mask Small Fish will ***always*** pass the image used for nuclei segmentation as the 'optional channel' image for the cytoplasm prediction. Consequently ***when using a user trained model*** for cytoplasm prediction you will need to train the model ***with this optional channel being the nuclei image***.
+
+Additionaly, it is worth mentioning that Small Fish will always attemp to segment nuclei whereas cytoplasm is optional thanks to the option 'segment only nuclei'. However if the user doesn't want to segment nuclei and wants to **use a cellpose model** that was trained to predict cytoplasm masks **without the nucleus channel** it is possible by passing the cytoplasm to the software as if it was the nuclei signal.
 
 To pass both nuclei and cytoplasm images to the software you can use multi-channel images or open two images during segmentation process.
+
+### 'Segment only nuclei' option
+
+For users who would like to quantify activity in the nuclei without bothering achieving cytoplasm segmentation the *'segment only nuclei'* option can be used. In this case nuclei segmentation will be performed as mentionned above and resulting mask will be used both for the nuclei boundaries and the cell boundaries. By doing so all spots 
 
 ## 3D segmentation
 
