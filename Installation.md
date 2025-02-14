@@ -18,3 +18,23 @@ pip install napari[all]
 ```
 
 # 2. Setting up your GPU for Cellpose
+
+This instructions describe how I installed CUDA and GPU cellpose on the machines I tested, unfortunatly, drivers installations don't always run smoothly, if you run into any difficulties please have a look at the *GPU version (CUDA) on Windows or Linux* section of the [cellpose documentation](https://github.com/MouseLand/cellpose) for assistance.
+
+First step is to check that your GPU is CUDA compatible which it should be if from the brand NVIIDA.
+Then you need to install CUDA from the [NVIDIA archives](https://developer.nvidia.com/cuda-toolkit-archive), any 11.x version should work but I recommend the 11.8 version.
+
+Finally we need to make some modifcation to your small fish environnement : 
+
+Remove the CPU version of torch
+
+```bash
+pip uninstall torch
+```
+Then install pytorch and cudatoolkit :
+
+```bash
+conda install pytorch==1.12.0 cudatoolkit=11.3 -c pytorch
+```
+If the installation succeeded next time your run segmentation with small fish you should see the "GPU is ON" notice upon entering the segmentation parameters.
+If you run into any problems I would recommend following the official cellpose instructions as mentionned above.
