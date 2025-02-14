@@ -15,7 +15,7 @@
 [home]: https://github.com/2Echoes/small_fish_gui/wiki/Home
 [inst]: https://github.com/2Echoes/small_fish_gui/wiki/Installation
 [batch]: https://github.com/2Echoes/small_fish_gui/wiki/Batch-mode
-[coloc]: https://github.com/2Echoes/small_fish_gui/wiki/Co-localization
+[coloc]: https://github.com/2Echoes/small_fish_gui/wiki/Co%E2%80%90localization
 [data]: https://github.com/2Echoes/small_fish_gui/wiki/Data-Handling
 [detection]: https://github.com/2Echoes/small_fish_gui/wiki/Detection
 [gstarted]: https://github.com/2Echoes/small_fish_gui/wiki/Get-started
