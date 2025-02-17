@@ -23,5 +23,3 @@
 [interface]: https://github.com/2Echoes/small_fish_gui/wiki/User-interface
 [mat]: https://github.com/2Echoes/small_fish_gui/wiki/Materials
 [measures]: https://github.com/2Echoes/small_fish_gui/wiki/Measurements-&-Quantification
-
-
