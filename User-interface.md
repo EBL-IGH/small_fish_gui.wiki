@@ -2,7 +2,7 @@
 
 # 1. Main menu
 
-Small fish provides a basic but easy to use graphical interface, when launching the software you will be prompted the main menu.
+Small fish provides a basic but easy to use graphical interface, when launching the software the main menu will be prompted.
 
 ![Main menu](./illustrations/Main_menu.png)
 
@@ -19,7 +19,7 @@ Here is quick overview of the button functionalities :
 - Save results : Select a folder and save results in csv or xlsx
 - Save segmentation : save segmentation loaded in memory as npy or npz file
 - Load segmentation : loads previously saved segmentation, see [below](#load-masks-into-small-fish) to load segmentation masks from outside Small Fish
-- Rename acquisition : Allow user to label an acquisition, useful to label data with cell treatment, or cell line ...
+- Rename acquisition : Allow user to label an acquisition, useful to label data with cell treatment, cell line ...
 - Delete acquisition : Delete selected acquisition in results (click or ctrl + click)
 - Reset segmentation : Discard segmentation masks loaded in memory
 - Reset all : Discard segmentation and all acquisitions
@@ -39,7 +39,7 @@ Here is quick overview of the button functionalities :
 
 It is possible to save a png visual of segmentation by puting a folder and a name in *Segmentation plots* in segmentation settings.
 
-![Main menu example](./illustrations/Main_menu_example.png)
+![Main menu example](./illustrations/Save_segmentation_visual.png)
 
 
 ### Load masks into Small Fish
