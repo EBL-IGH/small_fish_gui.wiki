@@ -39,7 +39,14 @@ Here is quick overview of the button functionalities :
 
 It is possible to save a png visual of segmentation by puting a folder and a name in *Segmentation plots* in segmentation settings.
 
-![Main menu example](./illustrations/Save_segmentation_visual.png)
+![Save segmentation](./illustrations/Save_segmentation_visual.png)
+
+After validation of cell segmentation, Small Fish will save png visuals aimed at inspecting or sharing segmentation performance. Two files will be available for both nuclear and cytoplasm signal : segmentation boundaries (left), or label map (right). On boundaries visuals nuclei boundaries are shown in blue and cytoplasm boundaries in red.
+
+![Nuclear boundaries](./illustrations/nuclei%20boundaries.png) ![Nuclear label map](./illustrations/nuclei_label_map.png)
+
+![Nuclear boundaries](./illustrations/cytoplasm_boundaries.png) ![Nuclear label map](./illustrations/cytoplasm_label_map.png)
+
 
 
 ### Load masks into Small Fish
