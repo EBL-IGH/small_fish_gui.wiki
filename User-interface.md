@@ -12,10 +12,10 @@ The results frame will give you a quick sumary of the quantifications you perfor
 
 Here is quick overview of the button functionalities :
 
-- Segment cells : Launch a new [segmentation](#3-segmentation)
-- Add detection : Launch a new [detection](#4-detection)
+- Segment cells : Launch a new [segmentation](#4-segmentation)
+- Add detection : Launch a new [detection](#5-detection)
 - Compute colocalisation : Perform [co-localization](./Co‐localization.md) quantification with 2 selected acquisition (Ctrl+click in result frame to select)
-- Batch detection : Open [batch mode](#5-batch-mode) interface
+- Batch detection : Open [batch mode](#6-batch-mode) interface
 - Save results : Select a folder and save results in csv or xlsx
 - Save segmentation : save segmentation loaded in memory as npy or npz file
 - Load segmentation : loads previously saved segmentation, see [below](#load-masks-into-small-fish) to load segmentation masks from outside Small Fish
@@ -24,14 +24,17 @@ Here is quick overview of the button functionalities :
 - Reset segmentation : Discard segmentation masks loaded in memory
 - Reset all : Discard segmentation and all acquisitions
 
+# 2. Load and image and map
 
-# 2. Napari
+During segmentation or detection you will be asked to load an image to analyse.
+
+# 3. Napari
 
 ## Tips for Napari
 
 ## Known problem using Napari
 
-# 3. Segmentation
+# 4. Segmentation
 
 ## Napari interface
 
@@ -56,10 +59,10 @@ This option allows the user to load previously segmented cells either with small
 
 In case you want to load masks saved as .npz files make sure they is only one mask saved in the file as this format allows for multiple masks to be saved together.
 
-# 4. Detection
+# 5. Detection
 
 ## Adding removing spots
 
 ## Handling cluster in Napari
 
-# 5. Batch mode
+# 6. Batch mode
