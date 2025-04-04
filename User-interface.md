@@ -33,7 +33,7 @@ After clicking *OK* you will be prompted with a **mapping menu**. It promps the 
 
 ![mapping_prompt_illustration](./illustrations/Mapping_prompt.png)
 
-It should be auto mapped and it most likely doesn't any change. However in cases where you z axis is larger than xy or your channel axis (c) is larger than other axis it will be incorrectly mapped. If so click the **change mapping** button and fill the axis order accordingly to the prompted shape.
+It should be auto mapped and it most likely doesn't need any change. However in cases where your z axis is larger than xy or your channel axis (c) is larger than other axis it will be incorrectly mapped. If so click the **change mapping** button and fill the axis order accordingly to the prompted shape.
 
 ![change_mapping_illustration](./illustrations/change_mapping.png)
 
@@ -50,7 +50,6 @@ You can then use mouse wheel to zoom in or out of the picture, and to slide acro
 2D view             |  3D view (maximum projection) (zoomed in)
 :-------------------------:|:-------------------------:
 ![2D napari viewer](./illustrations/2D%20view%20napari.png)|![3D napari viewer](./illustrations/3D%20view%20napari.png)
-map
 
 
 ### Reading layers values
