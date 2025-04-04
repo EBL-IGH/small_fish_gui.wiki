@@ -17,6 +17,8 @@ pip install small_fish_gui
 pip install napari[all]
 ```
 
+You are ready to launch you first quantification. Check out this section made to help you [get starterd](./Get-started.md)!
+
 # 2. Setting up your GPU for Cellpose
 
 This instructions describe how I installed CUDA and GPU cellpose on the machines I tested, unfortunatly, drivers installations don't always run smoothly, if you run into any difficulties please have a look at the *GPU version (CUDA) on Windows or Linux* section of the [cellpose documentation](https://github.com/MouseLand/cellpose) for assistance.
