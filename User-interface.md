@@ -50,9 +50,9 @@ To read a value from a layer in Napri (ie image intensity, segmentation label...
 
 ### Interacting with spots layers
 
-To select a spot from a spot layer simply select the layer first, ensure you are in selection mode [selection_tool_illustration](./illustrations/spot_selection_tool.png), then click or ctrl+click if you want to select multiple spots. To select **all spots in this z-slice** use Ctrl+A shortcut and to select **all spots in all slices** use Shift + A shortcut.
+To select a spot from a spot layer simply select the layer first, ensure you are in selection mode ![selection_tool_illustration](./illustrations/spot_selection_tool.png), then click or ctrl+click if you want to select multiple spots. To select **all spots in this z-slice** use Ctrl+A shortcut and to select **all spots in all slices** use Shift + A shortcut.
 
-### Screen shot
+### Screenshot
 
 If you don't have your own screenshot software you can take some with or without Napari interface shown by going in : Files -> Save screenshot
 
@@ -65,6 +65,7 @@ Napari is build on QT graphical implementation and it is know to have conflicts 
 ## Napari interface
 
 In this section is detailed how to use the Small Fish custom tools for segmentation in Napari. To access details on how segmentation is handled please refer to the [segmentation section](./Segmentation.md). To access Napari visualisation for segmentation first click **segment cells** in main menu and make sure to tick the *show segmentation* option during parameters selection. 
+
 ![show segmentation illustration](./illustrations/show_segmentation_option.png)
 
 Here is a display of what you should typically get after running segmentation.
@@ -74,7 +75,7 @@ Here is a display of what you should typically get after running segmentation.
 You will find here a visualisation of segmentation after cellpose was run. Hopefully segmentation went well but it is not always the case and you might have less trouble simply correcting the output manually than re-training a model in cellpose to have better performance. To do so Small Fish adds a set of tools on the bottom left.
 ![Segmentation toolbox](./illustrations/Segmentation%20tools.png)
 
-### Adding a new cell
+### Add a new cell
 
 To add a cell to segmentation you might use the *brush* and *filler* (bucket icon) tools on **both** *cytoplasm_label* layer and *nucleus_label* layer. But to do so you must first select a label number that is free, a simple way to do this is to click **Pick free label** button in the SmallFish toolbox.
 
@@ -82,9 +83,13 @@ When finished you can press the 'apply changes' button to propagate your segment
 
 *Note : If different label numbers when apply on same pixel (yx) but on different slice (z) software will keep maximum label value. This behavior can be visualized by using the apply changes button.*
 
-### Removing a cell
+### Remove a cell
 
 To remove a cell from segmentation you must remove all its pixel from cytoplasm and nucleus labels. A simple way to do so is to select the according cell number with the color picker tool and to click the **Delete cell** button.
+
+### Correct a cell
+
+To correct a cell you can use the brush or eraser tools by first selecting the layer you want to modify (*nucleus_label* or *cytoplasm_label*) and then modify it. By default the option *preserve labels* is enabled allowing you to modify only the label number that is currently selected, this option can be untick on the left of the viewer. Additionaly, When 3D rendering is disabled you can modify the *contour* parameter (default 0) to visualize the borders of segmentation instead of fully colored cells.
 
 ### Reset segmentation
 
@@ -115,8 +120,8 @@ In case you want to load masks saved as .npz files make sure they is only one ma
 
 ## Adding removing spots / clusters
 
-To add spots or clusters simply select according layer on the left of the viewer and select the adding spot opiton, on the top left is a circled cross incon. When adding spots it is recommended to turn off 3D rendering as it will always place new spots on the middle z-slice.
+To add spots or clusters simply select according layer on the left of the viewer and select the adding spot option, on the top left is a circled cross icon. When adding spots it is recommended to turn off 3D rendering as it will always place new spots on the middle z-slice.
 
-To remove a spot or cluster select it and press the delete key.
+To remove a spot or cluster select it and press the **delete** key.
 
-Note that although it is visibly possible to drag spots or clusters when selecting them to change their location it will not be taken into account when exiting Napari. Instead remove the spot and then create a new one at the desired location.
+*Note* : Although it is visibly possible to drag spots or clusters when selecting them to change their location it will not be taken into account when exiting Napari. Instead remove the spot and then create a new one at the desired location.
