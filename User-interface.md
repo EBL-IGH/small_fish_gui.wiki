@@ -27,19 +27,19 @@ Here is quick overview of the button functionalities :
 # 2. Load an image and axis mapping
 
 During segmentation or detection you will be asked to load an image to analyse, select the image you want to segment or quantify by clicking the browse button. Then tick the **3D stack** and **Multichannel stack** accordingly to help the software understand the spatial information it should find.  
-[load_image_illustration](./illustrations/Load_image.png)
+![load_image_illustration](./illustrations/Load_image.png)
 
 After clicking *OK* you will be prompted with a **mapping menu**. It promps the shape of your image in the order axis are stored into your image stack, they are numbered **from 0** to the number of dimension of your **image -1**. *e.g* : For a monochannel 3D stack, 3 dimensions are expected (z, y, x) which will numbered from 0 to 2.
 
-[mapping_prompt_illustration](./illustrations/Mapping_prompt.png)
+![mapping_prompt_illustration](./illustrations/Mapping_prompt.png)
 
 It should be auto mapped and it most likely doesn't any change. However in cases where you z axis is larger than xy or your channel axis (c) is larger than other axis it will be incorrectly mapped. If so click the **change mapping** button and fill the axis order accordingly to the prompted shape.
 
-[change_mapping_illustration](./illustrations/change_mapping.png)
+![change_mapping_illustration](./illustrations/change_mapping.png)
 
 # 3. Napari
 
-[Napari](https://github.com/Napari/napari) is a python open source image viewer allowing user to interact with images in various manners. In SmallFish it is used as a mean to check or modify quantification (segmentation and detection).
+![Napari](https://github.com/Napari/napari) is a python open source image viewer allowing user to interact with images in various manners. In SmallFish it is used as a mean to check or modify quantification (segmentation and detection).
 
 ## Tips for Napari
 
