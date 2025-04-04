@@ -24,7 +24,7 @@ Here is quick overview of the button functionalities :
 - Reset segmentation : Discard segmentation masks loaded in memory
 - Reset all : Discard segmentation and all acquisitions
 
-# 2. Load and image and map
+# 2. Load an image and axis mapping
 
 During segmentation or detection you will be asked to load an image to analyse, select the image you want to segment or quantify by clicking the browse button. Then tick the **3D stack** and **Multichannel stack** accordingly to help the software understand the spatial information it should find.  
 [load_image_illustration](./illustrations/Load_image.png)
