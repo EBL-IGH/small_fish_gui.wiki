@@ -14,8 +14,8 @@ Small Fish is based on published works that require citation :
 
 ## Additional informations on bias during analysis :
 
-    * During cell segmentation both cytoplasm and nucleus are segmented, though when a cytoplasm was found without nucleus or with more than one nuclei the cell was discarded.
+* During cell segmentation both cytoplasm and nucleus are segmented, though when a cytoplasm was found without nucleus or with more than one nuclei the cell was discarded.
 
-    * Any cell whose mask lies on the border of the field of view was considered incomplete and thus was discarded.
+* Any cell whose mask lies on the border of the field of view was considered incomplete and thus was discarded.
 
-    * Any spot detected outside of cell segmentations was discarded for cell quantification.
+* Any spot detected outside of cell segmentations was discarded for cell quantification.
