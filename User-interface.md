@@ -56,6 +56,8 @@ You can then use mouse wheel to zoom in or out of the picture, and to slide acro
 
 To read a value from a layer in Napri (ie image intensity, segmentation label...) the user must ensure the layer is **clicked** as it is impossible to interact with a layer without selecting it.
 
+**TODO : ADD ILLUSTRATION**
+
 ### Interacting with spots layers
 
 To select a spot from a spot layer simply select the layer first, ensure you are in selection mode ![selection_tool_illustration](./illustrations/spot_selection_tool.png), then click or ctrl+click if you want to select multiple spots. To select **all spots in this z-slice** use Ctrl+A shortcut and to select **all spots in all slices** use Shift + A shortcut.
