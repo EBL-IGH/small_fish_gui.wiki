@@ -26,7 +26,16 @@ Here is quick overview of the button functionalities :
 
 # 2. Load and image and map
 
-During segmentation or detection you will be asked to load an image to analyse.
+During segmentation or detection you will be asked to load an image to analyse, select the image you want to segment or quantify by clicking the browse button. Then tick the **3D stack** and **Multichannel stack** accordingly to help the software understand the spatial information it should find.  
+[load_image_illustration](./illustrations/Load_image.png)
+
+After clicking *OK* you will be prompted with a **mapping menu**. It promps the shape of your image in the order axis are stored into your image stack, they are numbered **from 0** to the number of dimension of your **image -1**. *e.g* : For a monochannel 3D stack, 3 dimensions are expected (z, y, x) which will numbered from 0 to 2.
+
+[mapping_prompt_illustration](./illustrations/Mapping_prompt.png)
+
+It should be auto mapped and it most likely doesn't any change. However in cases where you z axis is larger than xy or your channel axis (c) is larger than other axis it will be incorrectly mapped. If so click the **change mapping** button and fill the axis order accordingly to the prompted shape.
+
+[change_mapping_illustration](./illustrations/change_mapping.png)
 
 # 3. Napari
 
@@ -36,13 +45,13 @@ During segmentation or detection you will be asked to load an image to analyse.
 
 ### 3D rendering and maximum projection views
 
-Naparis comes with a 3D view which is very useful to evalute 3D detection on all z-slices in a glimpse. When enabling 3D view Napari will display a max projection of all z-slices, when left clicking user can modify the angle of visualisation allowing a proper 3D rendering. Altough, for spot quantification one can be used to evalute results based on MIPs, to do so you can simply enable the 3D mode and not change the angle of visualisation. 
+Naparis comes with a 3D view which is very useful to evalute 3D detection on all z-slices in a glimpse. When enabling 3D view Napari will display a max projection of all z-slices, when left clicking user can modify the angle of visualisation allowing a proper 3D rendering. Altough, for spot quantification one can be used to evalute results based on MIPs, to do so you can simply enable the 3D mode and not change the angle of visualisation.   
+You can then use mouse wheel to zoom in or out of the picture, and to slide across the view you may press shift while using left click.  
+2D view             |  3D view (maximum projection) (zoomed in)
+:-------------------------:|:-------------------------:
+![2D napari viewer](./illustrations/2D%20view%20napari.png)|![3D napari viewer](./illustrations/3D%20view%20napari.png)
+map
 
-(**TODO ADD EXAMPLES**)
-
-You can then use mouse wheel to zoom in or out of the picture, and to slide across the view you may press shift while using left click.
-
-(**TODO ADD EXAMPLES**)
 
 ### Reading layers values
 
@@ -107,7 +116,6 @@ Segmentation boundaries             |  Label map
 :-------------------------:|:-------------------------:
 ![Nuclear boundaries](./illustrations/nuclei%20boundaries.png)|![Nuclear label map](./illustrations/nuclei_label_map.png)
 ![Cytoplasm boundaries](./illustrations/cytoplasm_boundaries.png)|![Cytoplasm label map](./illustrations/cytoplasm_label_map.png)
-
 
 
 ## Load masks into Small Fish

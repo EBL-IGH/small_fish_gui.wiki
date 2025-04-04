@@ -2,15 +2,15 @@
 
 # Contents
 1. [Quantification](#1-quantification)  
-        a.[Levels of quantifications](#levels-of-quantification)  
-        b.[Field of view level](#field-of-view-level)  
-        c.[Cell level](#cell-level)  
-        d.[Single molecule level](#single-molecule-level)  
-        e.[Co-localization level](#co-localization-level)  
+        a. [Levels of quantifications](#levels-of-quantification)  
+        b. [Field of view level](#field-of-view-level)  
+        c. [Cell level](#cell-level)  
+        d. [Single molecule level](#single-molecule-level)  
+        e. [Co-localization level](#co-localization-level)  
 
 2. [Measurements](#2-measurements)  
-        a.[Measurements explanations](#1-measurements-explanation)  
-        b.[How to get the measurement you are looking for](#2-how-to-get-the-measurement-you-are-looking-for)  
+        a. [Measurements explanations](#1-measurements-explanation)  
+        b. [How to get the measurement you are looking for](#2-how-to-get-the-measurement-you-are-looking-for)  
 
 
 # 1. Quantification
