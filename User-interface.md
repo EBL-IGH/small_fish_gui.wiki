@@ -65,14 +65,14 @@ Napari is build on QT graphical implementation and it is know to have conflicts 
 ## Napari interface
 
 In this section is detailed how to use the Small Fish custom tools for segmentation in Napari. To access details on how segmentation is handled please refer to the [segmentation section](./Segmentation.md). To access Napari visualisation for segmentation first click **segment cells** in main menu and make sure to tick the *show segmentation* option during parameters selection. 
-[show segmentation illustration](./illustrations/show_segmentation_option.png)
+![show segmentation illustration](./illustrations/show_segmentation_option.png)
 
 Here is a display of what you should typically get after running segmentation.
 
-[Segmentation viewer](./illustrations/segmentation_napari_viewer.png)
+![Segmentation viewer](./illustrations/segmentation_napari_viewer.png)
 
 You will find here a visualisation of segmentation after cellpose was run. Hopefully segmentation went well but it is not always the case and you might have less trouble simply correcting the output manually than re-training a model in cellpose to have better performance. To do so Small Fish adds a set of tools on the bottom left.
-[Segmentation toolbox](./illustrations/Segmentation%20tools.png)
+![Segmentation toolbox](./illustrations/Segmentation%20tools.png)
 
 ### Adding a new cell
 
