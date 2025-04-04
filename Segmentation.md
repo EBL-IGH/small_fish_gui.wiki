@@ -35,5 +35,3 @@ Currently there is no implementation of 3D cell segmentation, however, cellpose 
 ## Cells filtering
 
 # 2. Retrain a Cellpose model to use in Small Fish
-
-# 3. How human editing in Napari works

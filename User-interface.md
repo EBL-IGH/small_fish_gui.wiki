@@ -30,15 +30,67 @@ During segmentation or detection you will be asked to load an image to analyse.
 
 # 3. Napari
 
+[Napari](https://github.com/Napari/napari) is a python open source image viewer allowing user to interact with images in various manners. In SmallFish it is used as a mean to check or modify quantification (segmentation and detection).
+
 ## Tips for Napari
 
+### 3D rendering and maximum projection views
+
+Naparis comes with a 3D view which is very useful to evalute 3D detection on all z-slices in a glimpse. When enabling 3D view Napari will display a max projection of all z-slices, when left clicking user can modify the angle of visualisation allowing a proper 3D rendering. Altough, for spot quantification one can be used to evalute results based on MIPs, to do so you can simply enable the 3D mode and not change the angle of visualisation. 
+
+(**TODO ADD EXAMPLES**)
+
+You can then use mouse wheel to zoom in or out of the picture, and to slide across the view you may press shift while using left click.
+
+(**TODO ADD EXAMPLES**)
+
+### Reading layers values
+
+To read a value from a layer in Napri (ie image intensity, segmentation label...) the user must ensure the layer is **clicked** as it is impossible to interact with a layer without selecting it.
+
+### Interacting with spots layers
+
+To select a spot from a spot layer simply select the layer first, ensure you are in selection mode [selection_tool_illustration](./illustrations/spot_selection_tool.png), then click or ctrl+click if you want to select multiple spots. To select **all spots in this z-slice** use Ctrl+A shortcut and to select **all spots in all slices** use Shift + A shortcut.
+
+### Screen shot
+
+If you don't have your own screenshot software you can take some with or without Napari interface shown by going in : Files -> Save screenshot
+
 ## Known problem using Napari
+
+Napari is build on QT graphical implementation and it is know to have conflicts with some drivers for AMD CPU. The bugs are being fixed by the Napari community and some solutions are available on the internet for specific errors you may encounters. There is no alternative in Small Fish to interact directly with quantification than Napari, it is though possible to save quantifications visuals to assess quantification quality post process.
 
 # 4. Segmentation
 
 ## Napari interface
 
-### Saving segmentation visuals
+In this section is detailed how to use the Small Fish custom tools for segmentation in Napari. To access details on how segmentation is handled please refer to the [segmentation section](./Segmentation.md). To access Napari visualisation for segmentation first click **segment cells** in main menu and make sure to tick the *show segmentation* option during parameters selection. 
+[show segmentation illustration](./illustrations/show_segmentation_option.png)
+
+Here is a display of what you should typically get after running segmentation.
+
+[Segmentation viewer](./illustrations/segmentation_napari_viewer.png)
+
+You will find here a visualisation of segmentation after cellpose was run. Hopefully segmentation went well but it is not always the case and you might have less trouble simply correcting the output manually than re-training a model in cellpose to have better performance. To do so Small Fish adds a set of tools on the bottom left.
+[Segmentation toolbox](./illustrations/Segmentation%20tools.png)
+
+### Adding a new cell
+
+To add a cell to segmentation you might use the *brush* and *filler* (bucket icon) tools on **both** *cytoplasm_label* layer and *nucleus_label* layer. But to do so you must first select a label number that is free, a simple way to do this is to click **Pick free label** button in the SmallFish toolbox.
+
+When finished you can press the 'apply changes' button to propagate your segmentation on all 3D slices, if you forget to press this button upon exit the software will apply changes on its own.
+
+*Note : If different label numbers when apply on same pixel (yx) but on different slice (z) software will keep maximum label value. This behavior can be visualized by using the apply changes button.*
+
+### Removing a cell
+
+To remove a cell from segmentation you must remove all its pixel from cytoplasm and nucleus labels. A simple way to do so is to select the according cell number with the color picker tool and to click the **Delete cell** button.
+
+### Reset segmentation
+
+If you made any mistakes or want to **revert to segmentation as cellpose predicted it** you can click on the **Reset segmentation button.
+
+## Saving segmentation visuals
 
 It is possible to save a png visual of segmentation by puting a folder and a name in *Segmentation plots* in segmentation settings.
 
@@ -53,7 +105,7 @@ Segmentation boundaries             |  Label map
 
 
 
-### Load masks into Small Fish
+## Load masks into Small Fish
 
 This option allows the user to load previously segmented cells either with small fish or any other software given that they are saved in .npy (numpy format). Loading cytoplasm mask is optional but loading nucleus mask is optional. Remember that in case you have no nucleus marker but you want to perform cytoplasm segmentation you can load you cytoplasm mask as nucleus or as both nucleus and cytoplasm.
 
@@ -61,8 +113,10 @@ In case you want to load masks saved as .npz files make sure they is only one ma
 
 # 5. Detection
 
-## Adding removing spots
+## Adding removing spots / clusters
 
-## Handling cluster in Napari
+To add spots or clusters simply select according layer on the left of the viewer and select the adding spot opiton, on the top left is a circled cross incon. When adding spots it is recommended to turn off 3D rendering as it will always place new spots on the middle z-slice.
 
-# 6. Batch mode
+To remove a spot or cluster select it and press the delete key.
+
+Note that although it is visibly possible to drag spots or clusters when selecting them to change their location it will not be taken into account when exiting Napari. Instead remove the spot and then create a new one at the desired location.

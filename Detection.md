@@ -91,6 +91,4 @@ In Small Fish all **core** and **directly reachable** points are considered as *
 
 ***There is currently not subpixel fitting implementation in Small Fish***, all single molecules are detected with to plus/minus one pixel precision.
 
-# 5. How Napari handles spot/cluster modification
-
-See [User Interface](https://github.com/2Echoes/small_fish_gui/wiki/User-interface/) section.
+# 5. How Napari handles cluster modification
