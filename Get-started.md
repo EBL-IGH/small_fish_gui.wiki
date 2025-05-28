@@ -10,7 +10,7 @@
 
 Let's get started with a simple single molecule detection ! To launch small fish type in a terminal in your small fish environnement `python -m small_fish_gui`. This will launch small fish main menu, let's start with a simple detection by clicking on ***Add detection***.  
 
-![Main_menu](./illustrations/ex1_menu.png)
+![Main_menu](./illustrations/Ex1_menu.png)
 
 First step in any analysis will be to open your microscopy image in small fish, in the menu below click the ***Browse*** button and select your image file.  
 Then we have to help the software understands the axis it finds in the image, if your have several Z-stacks tick the ***3D stack*** box and if you have several channels tick the ***Multichannel stack*** box. For this first analysis we will leave out the additional pipeline arguments. For this example I'm using a 3D, multichannel image.
