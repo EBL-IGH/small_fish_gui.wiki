@@ -29,7 +29,7 @@ This will take you the detection parameter menu (the last one!) with a few prefi
 
 ![detection_parameter](./illustrations/Ex1_detection_parameters.png)
 
-The interactive threshold option will open a [*Napari*][interface] interface before quantification. In which you can try different threshold to find the one you find the most appropriate, you can also access the *filtered image* on which the threshold is applied. The filter applied on the image depends on both the voxel size and the spot size we previously set, for more insigth on the detection algorithm, check the [detection section](./Detection.md).
+The interactive threshold option will open a [*Napari*][interface] interface before quantification. In which you can try different threshold to find the one you find the most appropriate, you can also access the *filtered image* on which the threshold is applied. The filter applied on the image depends on both the voxel size and the spot size we previously set, for more insigth on the detection algorithm, check the [detection section][detection].
 
 ![threshold_selection](./illustrations/Ex1_napari_threshold_selection.png)
 
