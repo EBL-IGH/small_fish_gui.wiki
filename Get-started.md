@@ -25,7 +25,7 @@ This will take you the detection parameter menu (the last one!) with a few prefi
 
 ![detection_parameter](./illustrations/Ex1_detection_parameters.png)
 
-The interactive threshold option will open a [*Napari*](./User-interface.md#3-napari) interface before quantification. In which you can try different threshold to find the one you find the most appropriate, you can also access the *filtered image* on which the threshold is applied. The filter applied on the image depends on both the voxel size and the spot size we previously set, for more insigth on the detection algorithm, check the [detection section](./Detection.md).
+The interactive threshold option will open a [*Napari*](https://github.com/2Echoes/small_fish_gui/wiki/User-interface.md#3-napari) interface before quantification. In which you can try different threshold to find the one you find the most appropriate, you can also access the *filtered image* on which the threshold is applied. The filter applied on the image depends on both the voxel size and the spot size we previously set, for more insigth on the detection algorithm, check the [detection section](./Detection.md).
 
 ![threshold_selection](./illustrations/Ex1_napari_threshold_selection.png)
 
@@ -35,7 +35,7 @@ After validating the parameters the quantification is performed and you will be 
 
 ![results](./illustrations/Ex1_results.png)
 
-In this file, because we analyzed only 1 image, we find one line of measurement with information like number of single molecules, single to noise ration, **and all parameters that were used in this quantification**. To view the full scope of the measurements available in Small Fish have a look at the [Measurements section](./Measurements-&-Quantification.md). Generally we are interested in **cell to cell measurements** which we can achieve by adding a step of *segmentation* to our analysis this will be the goal of our second example.
+In this file, because we analyzed only 1 image, we find one line of measurement with information like number of single molecules, single to noise ration, **and all parameters that were used in this quantification**. To view the full scope of the measurements available in Small Fish have a look at the [Measurements section](https://github.com/2Echoes/small_fish_gui/wiki/Measurements-&-Quantification.md). Generally we are interested in **cell to cell measurements** which we can achieve by adding a step of *segmentation* to our analysis this will be the goal of our second example.
 
 # 2. Analysis with cell segmentation
 
@@ -45,4 +45,4 @@ In this file, because we analyzed only 1 image, we find one line of measurement 
 
 # 5. Analysis without cytoplasm marker
 
-Still uncomfortable with how the interface works ? Check the [user interface section](./User-interface.md).
+Still uncomfortable with how the interface works ? Check the [user interface section](https://github.com/2Echoes/small_fish_gui/wiki/User-interface.md).
