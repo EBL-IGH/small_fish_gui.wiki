@@ -56,7 +56,7 @@ You can then use mouse wheel to zoom in or out of the picture, and to slide acro
 
 To read a value from a layer in Napri (ie image intensity, segmentation label...) the user must ensure the layer is **clicked** as it is impossible to interact with a layer without selecting it.
 
-**TODO : ADD ILLUSTRATION**
+![select_layer](./illustrations/select_layer_napari.png)
 
 ### Interacting with spots layers
 

@@ -6,7 +6,7 @@ To improve performance user can retrain cellpose to fit its data. To segment cyt
 
 ## 2D segmentation
 
-***Segmentation in Small Fish is handled in 2D.*** 
+***Segmentation in Small Fish 1.0 is handled in 2D.*** 
 
 Two masks, **nuclei** and **cytoplasm** are predicted using user selected cellpose model and expected size of object in pixel (a rough value will perform well). For 3D stacked images predictions are performed on Z-mean projection, for 2D images they are performed directly on the image.
 
@@ -26,7 +26,7 @@ For users who would like to quantify activity in the nuclei without bothering ac
 
 ## 3D segmentation
 
-Currently there is no implementation of 3D cell segmentation, however, cellpose has made recent improvements for 3D segmentation and we hope to include at least 3D segmentation for **nuclei** allowing to discriminate spots above or below nuclei from spots inside nuclei.
+Currently there is no implementation of 3D cell segmentation, however, cellpose has made recent improvements for 3D segmentation and we hope to include cellpose 4.0 for 3D segmentation in Small Fish 2.0.
 
 ## Cytoplasm/Nuclei matching
 

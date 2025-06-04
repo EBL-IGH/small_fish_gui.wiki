@@ -1,6 +1,7 @@
 [detection]: https://github.com/2Echoes/small_fish_gui/wiki/Detection
 [measures]: https://github.com/2Echoes/small_fish_gui/wiki/Measurements-&-Quantification
 [interface]: https://github.com/2Echoes/small_fish_gui/wiki/User-interface
+[segmentation]: https://github.com/2Echoes/small_fish_gui/wiki/Segmentation
 
 # Contents
 1. [First analysis example](#1-first-analysis-example)  
@@ -8,7 +9,6 @@
 3. [Analysis with foci/transcription sites (cluster detection)](#3-analysis-with-focitranscription-sites-cluster-detection)  
 4. [Using several mono-channel images for segmentation](#4-using-several-mono-channel-images-for-segmentation)  
 5. [Analysis without cytoplasm marker](#5-analysis-without-cytoplasm-marker)  
-
 
 # 1. First analysis example
 
@@ -42,6 +42,27 @@ After validating the parameters the quantification is performed and you will be 
 In this file, because we analyzed only 1 image, we find one line of measurement with information like number of single molecules, single to noise ration, **and all parameters that were used in this quantification**. To view the full scope of the measurements available in Small Fish have a look at the [Measurements section][measures]. Generally we are interested in **cell to cell measurements** which we can achieve by adding a step of *segmentation* to our analysis this will be the goal of our second example.
 
 # 2. Analysis with cell segmentation
+
+Let's proceed with an example of cell segmentation. There are two ways of achieving cell segmentation in Small Fish : with or without cytoplasm which means the software always expect to segment nuclei. Although if you don't have a nuclei marker, don't worry you can proceed anyway with your cytoplasm marker (or auto-fluorescence from cytoplasm) just consider that cytoplasm and nuclei are equivalent when setting parameters. To beging we click on ***Segment cells*** in the main menu.  
+
+![main_menu](./illustrations/Main_menu.png)
+
+As for the [first example](#1-first-analysis-example), this will take you to the open image menu, when your image is correctly loaded and mapped you will proceed to the segmentation parameters prompt.  
+
+![segmentation_menu](./illustrations/Ex2_segmentation_menu.png)
+
+So far segmentation is using cellpose 3.0 which requires you to pass a **model type** (such as *cyto3* for cytoplasm and *nuclei* for nuclei) and a rough estimation of the object (nuclei or cytoplasm) size in **pixel**. If using a multi-channel image set the appropriate channel (starting from 0) before proceeding, if you need to load another image (monochanneled) for nuclei segmentation you can browse it in using the *other_nucleus_image* parameter.  
+
+Finally, we tick ***show segmentation*** before launching the segmentation, this will show a Napari interface in which we can see and correct cellpose segmentation (see below).  
+
+![segmentation_napari](./illustrations/segmentation_napari_viewer.png)
+
+For more information on how to use segmentation tools in Napari see section [User interface][interface].  
+For more insight of how segmentation is handled see [Segmentation section][segmentation].  
+
+When satisfied with your segmentation simply close napari, then you can either restart segmentation with different parameters or validate you segmentation. This will take you back to main menu and you should see in gree *segmentation in memory*.  
+
+![main_menu_segm_ok](./illustrations/Main_menu_example.png)
 
 # 3. Analysis with foci/transcription sites (cluster detection)
 
