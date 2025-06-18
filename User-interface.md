@@ -145,7 +145,7 @@ In Napari you can modify the clustering results before proceeding to quantificat
 
 ### Add cluster
 
-To add cluster ***you cannot use the add button*** as for the spots. First select the **single spots** and the selection tool ![selection_tool_illustration](./illustrations/spot_selection_tool.png) and select the spots you would like to use to form a new cluster and click the **Create Cluster** button. The position of the new cluster will be the centroid of all selected spots.
+To add cluster ***you cannot use the add button*** as for the spots. First select the **single spots** and the selection tool ![selection_tool_illustration](./illustrations/spot_selection_tool.png), select the spots you would like to use to form a new cluster and click the **Create Cluster** button. The position of the new cluster will be the centroid of all selected spots.
 
 ![Create_cluster1](./illustrations/CreateCluster1.png) ![Create_cluster2](./illustrations/CreateCluster2.png)
 
@@ -161,3 +161,7 @@ After retrieving the cluster id ([see above](#check-spots-in-cluster)), you can 
 ### Merge cluster
 
 To merge cluster, select at least two clusters in the **foci** layer and click the **Merge Clusters** button. The new cluster will get all spots from merged clusters and its postion will be the centroid of all selected spots.
+
+### Delete cluster
+
+Similarly to spots, you can select cluster in the *foci* layer and press the delete key to remove them. Note that any cluster that drops to 0 spot will be deleted.
