@@ -1,3 +1,5 @@
+[detection]: https://github.com/2Echoes/small_fish_gui/wiki/Detection
+
 *Graphical interface is build on [Napari](https://github.com/Napari/napari) package and [FreeSimpleGUI](https://github.com/spyoungtech/FreeSimpleGui)
 
 # 1. Main menu
@@ -127,10 +129,35 @@ In case you want to load masks saved as .npz files make sure they is only one ma
 
 # 5. Detection
 
-## Adding removing spots / clusters
+To correct detection before quantification, you will need to tick the option *Open results in Napari* when selecting an image.  
 
-To add spots or clusters simply select according layer on the left of the viewer and select the adding spot option, on the top left is a circled cross icon. When adding spots it is recommended to turn off 3D rendering as it will always place new spots on the middle z-slice.
+![open_results_napari](./illustrations/Open_results_in_napari.png)
 
-To remove a spot or cluster select it and press the **delete** key.
+## Correct spots
 
-*Note* : Although it is visibly possible to drag spots or clusters when selecting them to change their location it will not be taken into account when exiting Napari. Instead remove the spot and then create a new one at the desired location.
+To add spots simply select the **single spots** layer on the left of the viewer and select the adding spot option ![selection_tool_illustration](./illustrations/spot_selection_tool.png). When adding spots it is recommended to turn off 3D rendering as it will always place new spots on the middle z-slice.
+
+To remove a spot or cluster select it (first select the selection tool) and press the **delete** key.
+
+## Correct clusters
+
+In Napari you can modify the clustering results before proceeding to quantification. Before doing anything, make sure you will be working with an appropriate threshold and you are done adding/removing spots. Then you can play with the clustering parameters ([see detection section](detection)) to find your optimal initial setup. From there a few functonnalities are available.  
+
+### Add cluster
+
+To add cluster ***you cannot use the add button*** as for the spots. First select the **single spots** and the selection tool ![selection_tool_illustration](./illustrations/spot_selection_tool.png) and select the spots you would like to use to form a new cluster and click the **Create Cluster** button. The position of the new cluster will be the centroid of all selected spots.
+
+![Create_cluster1](./illustrations/CreateCluster1.png) ![Create_cluster2](./illustrations/CreateCluster2.png)
+
+### Check spots in cluster
+
+When selecting cluster using the **foci** layer and the selection tool, belonging spots will be filled in green. Additionally you can the and the bottom left corner of the window the *cluster_id* value and the number of single molecules inside the cluster.  
+![SelectCluster](./illustrations/SelectCluster1.png)
+
+### Add a spot in an existing cluster or remove a spot from a cluster
+
+After retrieving the cluster id ([see above](#check-spots-in-cluster)), you can select a one or several spots and add them to the cluster using the **Set Cluster ID** button. On the contrary to remove a spot from a cluster but keep the spot you can set the *cluster ID* to -1.
+
+### Merge cluster
+
+To merge cluster, select at least two clusters in the **foci** layer and click the **Merge Clusters** button. The new cluster will get all spots from merged clusters and its postion will be the centroid of all selected spots.

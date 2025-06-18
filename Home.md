@@ -9,19 +9,17 @@ If you use Small Fish quantifications in your scientific work, please consider c
 1. [Installation][inst]
 2. [Get started][gstarted]
 3. [User interface][interface]
-4. [Data Handling][data]
-5. [Measurements][measures]
-6. [Segmentation][seg]
-7. [Detection][detection]
-8. [Co-localization][coloc]
-9. [Batch mode][batch]
-10. [Materials][mat]
+4. [Measurements][measures]
+5. [Segmentation][seg]
+6. [Detection][detection]
+7. [Co-localization][coloc]
+8. [Batch mode][batch]
+9. [Materials][mat]
 
 [home]: https://github.com/2Echoes/small_fish_gui/wiki/Home
 [inst]: https://github.com/2Echoes/small_fish_gui/wiki/Installation
 [batch]: https://github.com/2Echoes/small_fish_gui/wiki/Batch-mode
 [coloc]: https://github.com/2Echoes/small_fish_gui/wiki/Co%E2%80%90localization
-[data]: https://github.com/2Echoes/small_fish_gui/wiki/Data-Handling
 [detection]: https://github.com/2Echoes/small_fish_gui/wiki/Detection
 [gstarted]: https://github.com/2Echoes/small_fish_gui/wiki/Get-started
 [seg]: https://github.com/2Echoes/small_fish_gui/wiki/Segmentation
