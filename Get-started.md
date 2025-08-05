@@ -66,8 +66,5 @@ When satisfied with your segmentation simply close napari, then you can either r
 
 # 3. Analysis with foci/transcription sites (cluster detection)
 
-# 4. Using several mono-channel images for segmentation
-
-# 5. Analysis without cytoplasm marker
 
 Still uncomfortable with how the interface works ? Check the [user interface section][interface].
