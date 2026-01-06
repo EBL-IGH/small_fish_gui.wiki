@@ -3,7 +3,7 @@ If you don't have a python installation yet I would recommend the [miniconda dis
 
 It is higly recommanded to create a specific [conda](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html) or [virtual](https://docs.python.org/3.9/library/venv.html) environnement to install small fish.
 
-As of version 2.0.3 Small Fish runs on python 3.12.
+As of version 2.1.0 Small Fish runs on python 3.12.
 
 If you are using **conda** or **miniconda**
 ```bash
