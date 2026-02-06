@@ -88,13 +88,16 @@ Again we can play with the spot size and threshold parameters to achieve spot de
 Now let us consider the clustering part, many fish experiments aim at quantifying foci, transcription site, number of nascent rna at transcription site and so on. In Small fish transcription sites and foci are considered as **clusters**. To detect them the software will try to find region where there is a dense localization of individual spots, however due to the diffraction limit what appears as a very bright spot can actually be the agglomeration of many individual spot in such a way that the microscope could not resolve it. This is where *dense regions deconvolution* comes in as it aims at **modelizing** the number of individual spot composing the bright signal, again to learn more insight about this process and associated parameters check the [detection section][detection].  
 For this example let us proceed again with default parameters by clicking the run button under the dense regions deconvolution parameters.
 
-![ex3_pipelineparameters](./illustrations/Ex3_dense_deconvolution.png)  
+![ex3_denseregions](./illustrations/Ex3_dense_deconvolution.png)  
 
 After computing two new layers are added to the viewer : *Dense regions* and *deconvoluted spots*.  
 Dense regions is will show in red the pixels that are considered as part of the regions where we should **try** to add spots, it is critical that it covers what you aim at quantifying as foci or transcription site but can cover other region as well. The deconvoluted spots layers (in blue) contains all the spots detected plus newly added by the deconvolution those spots will be the one considered when trying to find **clusters**. When satisfied close the napari viewer to proceed, after a computing time a new napari window will open (due to our ticking *Open results in Napari*).  
 
+![ex3_clustering](./illustrations/Ex3_clustering.png)  
+
+
 This interface is your last opportunity to impact the quantification, it is aimed both to interact with the clustering processing and to visualize exactly what the software will quantify. Here you will find you all the channel present in your cells (to take pretty pictures), nuclei and cytoplasm labels (if any), the detected spots (in red) and the *clusters* as blue diamonds. You can try to play with clustering parameters but again more details can be found in the [detection][detection] and [interface][interface] sections.  
 
-To launch quantification close the napari window you will be returned to main menu upon completion. After saving results a few more columns are added to the measurements note that extracting data at individual spot level is also possible enabling further quantification on spots and clustering, see the [spot extraction procedure][measures].
+To launch quantification close the napari window you will be returned to main menu upon completion. After saving results a few more columns are added to the measurements note that extracting data at individual spot level is also possible enabling further quantification on spots and clustering, see the [spot extraction procedure][measures].  
 
 Still uncomfortable with how the interface works ? Check the [user interface section][interface].
