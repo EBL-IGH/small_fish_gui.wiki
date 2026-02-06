@@ -2,6 +2,7 @@
 [measures]: https://github.com/SmallFishGUI/small_fish_gui/wiki/Measurements-&-Quantification
 [interface]: https://github.com/SmallFishGUI/small_fish_gui/wiki/User-interface
 [segmentation]: https://github.com/SmallFishGUI/small_fish_gui/wiki/Segmentation
+[installation]: https://github.com/SmallFishGUI/small_fish_gui/wiki/Installation
 
 # Contents
 1. [First analysis example](#1-first-analysis-example)  
@@ -46,7 +47,8 @@ In this file, because we analyzed only 1 image, we find one line of measurement 
 
 # 2. Analysis with cell segmentation
 
-Let's proceed with an example of cell segmentation. There are two ways of achieving cell segmentation in Small Fish : with or without cytoplasm which means the software always expect to segment nuclei. Although if you don't have a nuclei marker, don't worry you can proceed anyway with your cytoplasm marker (or auto-fluorescence from cytoplasm) just consider that cytoplasm and nuclei are equivalent when setting parameters. To beging we click on ***Segment cells*** in the main menu.  
+Let's proceed with an example of cell segmentation. There are two ways of achieving cell segmentation in Small Fish : with or without cytoplasm which means the software always expect to segment nuclei. Although if you don't have a nuclei marker, don't worry you can proceed anyway with your cytoplasm marker (or auto-fluorescence from cytoplasm) just consider that cytoplasm and nuclei are equivalent when setting parameters.  
+To beging we click on ***Segment cells*** in the main menu.  
 
 ![main_menu](./illustrations/Main_menu.png)
 
@@ -54,9 +56,11 @@ As for the [first example](#1-first-analysis-example), this will take you to the
 
 ![segmentation_menu](./illustrations/Ex2_segmentation_menu.png)
 
-So far segmentation is using cellpose 3.0 which requires you to pass a **model type** (such as *cyto3* for cytoplasm and *nuclei* for nuclei) and a rough estimation of the object (nuclei or cytoplasm) size in **pixel**. If using a multi-channel image set the appropriate channel (starting from 0) before proceeding, if you need to load another image (monochanneled) for nuclei segmentation you can browse it in using the *other_nucleus_image* parameter.  
+Segmentation now uses cellpose 4.0 and its new model cpsam which is very performant at the cost of heavy computational time which is why I warmly recommend setting up a GPU as indicated in the [installation section][installation]. When the GPU is correctly set up you should read "GPU is currently ON" at the top of the window.  
+Cpsam model can be used for both nuclei and cytoplasm and usually yields good results even without going through a model retraining on you dataset. Note that contrary to the warning issued by cellpose in terminal at launch, the diameter parameter is NOT depreciated and highly impacts segmentation results.  
 
-Finally, we tick ***show segmentation*** before launching the segmentation, this will show a Napari interface in which we can see and correct cellpose segmentation (see below).  
+For a first run you may try with all defaut parameters. Just make sure the channel for nuclei and cytoplasm are correctly set up and remember they start from 0 (ie. first channel is refered as 0).  
+Finally, we tick ***Interactive segmentation*** before launching the segmentation, this will show a Napari interface in which we can see and correct cellpose segmentation (see below).  
 
 ![segmentation_napari](./illustrations/segmentation_napari_viewer.png)
 
@@ -65,7 +69,9 @@ For more insight of how segmentation is handled see [Segmentation section][segme
 
 When satisfied with your segmentation simply close napari, then you can either restart segmentation with different parameters or validate you segmentation. This will take you back to main menu and you should see in gree *segmentation in memory*.  
 
-![main_menu_segm_ok](./illustrations/Main_menu_example.png)
+![main_menu_segm_ok](./illustrations/Main_menu_example.png)  
+
+At this point you can click ***Add detection*** and proceed with spot detection as shown in [example above](#1-first-analysis-example). Afterwards you can save your results again with ***save results*** button and fill the prompt accordingly. This time an additional file named cell_results will be created and will contain all [measurements][measures] for individual cells.
 
 # 3. Analysis with foci/transcription sites (cluster detection)
 
