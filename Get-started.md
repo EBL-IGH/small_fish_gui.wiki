@@ -32,7 +32,7 @@ For this example let's leave out the threshold setting and go with the automatic
 
 ![detection_parameter](./illustrations/Ex1_detection_parameters.png)
 
-The interactive threshold option will open a [*Napari*][interface] interface before quantification in which you can try different threshold and spot sizes to fine tune your detection parameters.  
+The interactive threshold option will open a [*Napari*][interface] interface before quantification in which you can try different threshold and spot sizes to fine tune your detection parameters. While fine-tuning your threshold remember that detection is performed in 3D and you might think is missed while it is detected on the layers above or below what you are looking, see [here][interface] to learn how to visualize maximum projections or use the 3D mode.  
 In this interface you can also access the *filtered image* on which the threshold is applied. The filter applied on the image depends on both the voxel size and the spot size we previously set, for more insigth on the detection algorithm, check the [detection section][detection].
 
 ![threshold_selection](./illustrations/Ex1_napari_threshold_selection.png)
@@ -75,5 +75,26 @@ At this point you can click ***Add detection*** and proceed with spot detection 
 
 # 3. Analysis with foci/transcription sites (cluster detection)
 
+For our last example let us try to quantify some foci in cytoplasm, in this example I have ran the segmentation beforehand as shown in [example above](#2-analysis-with-cell-segmentation). I then proceed with ***Add detection*** and this time I also check the *Dense regions deconvolution* and the *Compute clusters* as well as the *Open results in Napari* options.  
+
+![ex3_pipelineparameters](./illustrations/Ex3_pipeline_settings.png)  
+
+After correctly mapping your image you are once again prompted with detection parameters where you can find new parameters related to dense regions deconvolution and clustering. Firstly set up your voxel size and spot size parameters and tick the *Interactive threshold selector*. The new parameters are detailed in the [detection section][detection] but for now let us try with default parameters as we will be able to fine tune them in the napari interface.  
+
+Again we can play with the spot size and threshold parameters to achieve spot detection, keep in mind that those parameters should be set to detect **individual** spots and not clusters.  
+
+![ex3_pipelineparameters](./illustrations/Ex3_threshold_selection.png)  
+
+Now let us consider the clustering part, many fish experiments aim at quantifying foci, transcription site, number of nascent rna at transcription site and so on. In Small fish transcription sites and foci are considered as **clusters**. To detect them the software will try to find region where there is a dense localization of individual spots, however due to the diffraction limit what appears as a very bright spot can actually be the agglomeration of many individual spot in such a way that the microscope could not resolve it. This is where *dense regions deconvolution* comes in as it aims at **modelizing** the number of individual spot composing the bright signal, again to learn more insight about this process and associated parameters check the [detection section][detection].  
+For this example let us proceed again with default parameters by clicking the run button under the dense regions deconvolution parameters.
+
+![ex3_pipelineparameters](./illustrations/Ex3_dense_deconvolution.png)  
+
+After computing two new layers are added to the viewer : *Dense regions* and *deconvoluted spots*.  
+Dense regions is will show in red the pixels that are considered as part of the regions where we should **try** to add spots, it is critical that it covers what you aim at quantifying as foci or transcription site but can cover other region as well. The deconvoluted spots layers (in blue) contains all the spots detected plus newly added by the deconvolution those spots will be the one considered when trying to find **clusters**. When satisfied close the napari viewer to proceed, after a computing time a new napari window will open (due to our ticking *Open results in Napari*).  
+
+This interface is your last opportunity to impact the quantification, it is aimed both to interact with the clustering processing and to visualize exactly what the software will quantify. Here you will find you all the channel present in your cells (to take pretty pictures), nuclei and cytoplasm labels (if any), the detected spots (in red) and the *clusters* as blue diamonds. You can try to play with clustering parameters but again more details can be found in the [detection][detection] and [interface][interface] sections.  
+
+To launch quantification close the napari window you will be returned to main menu upon completion. After saving results a few more columns are added to the measurements note that extracting data at individual spot level is also possible enabling further quantification on spots and clustering, see the [spot extraction procedure][measures].
 
 Still uncomfortable with how the interface works ? Check the [user interface section][interface].
