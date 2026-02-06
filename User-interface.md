@@ -1,4 +1,4 @@
-[detection]: https://github.com/2Echoes/small_fish_gui/wiki/Detection
+[detection]: https://github.com/SmallFishGUI/small_fish_gui/wiki/Detection
 
 *Graphical interface is build on [Napari](https://github.com/Napari/napari) package and [FreeSimpleGUI](https://github.com/spyoungtech/FreeSimpleGui)
 

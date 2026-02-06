@@ -10,7 +10,7 @@ To improve performance user can retrain cellpose to fit its data. To segment cyt
 
 Two masks, **nuclei** and **cytoplasm** are predicted using user selected cellpose model and expected size of object in pixel (a rough value will perform well). For 3D stacked images predictions are performed on Z-mean projection, for 2D images they are performed directly on the image.
 
-Since [detection](https://github.com/2Echoes/small_fish_gui/wiki/Detection/) is performed in **3D**, segmentation will create a bias on measurements regarding classification of nuclear spots as well as distances to nucleus/cytoplasm borders. Depending on the measure sofatware implementation can either extend 2D masks uniformly along Z axis (classification of nuclear spots) or project spots in 2 dimensions (distance features). For details on how measurements are computed refer to [Measurements section](https://github.com/2Echoes/small_fish_gui/wiki/Measurement-&-Quantification).
+Since [detection](https://github.com/SmallFishGUI/small_fish_gui/wiki/Detection/) is performed in **3D**, segmentation will create a bias on measurements regarding classification of nuclear spots as well as distances to nucleus/cytoplasm borders. Depending on the measure sofatware implementation can either extend 2D masks uniformly along Z axis (classification of nuclear spots) or project spots in 2 dimensions (distance features). For details on how measurements are computed refer to [Measurements section](https://github.com/SmallFishGUI/small_fish_gui/wiki/Measurement-&-Quantification).
 
 ### Details of interaction with cellpose
 

@@ -11,13 +11,13 @@
 8. [Batch mode][batch]
 9. [Materials][mat]
 
-[home]: https://github.com/2Echoes/small_fish_gui/wiki/Home
-[inst]: https://github.com/2Echoes/small_fish_gui/wiki/Installation
-[batch]: https://github.com/2Echoes/small_fish_gui/wiki/Batch-mode
-[coloc]: https://github.com/2Echoes/small_fish_gui/wiki/Co%E2%80%90localization
-[detection]: https://github.com/2Echoes/small_fish_gui/wiki/Detection
-[gstarted]: https://github.com/2Echoes/small_fish_gui/wiki/Get-started
-[seg]: https://github.com/2Echoes/small_fish_gui/wiki/Segmentation
-[interface]: https://github.com/2Echoes/small_fish_gui/wiki/User-interface
-[mat]: https://github.com/2Echoes/small_fish_gui/wiki/Materials
-[measures]: https://github.com/2Echoes/small_fish_gui/wiki/Measurements-&-Quantification
+[home]: https://github.com/SmallFishGUI/small_fish_gui/wiki/Home
+[inst]: https://github.com/SmallFishGUI/small_fish_gui/wiki/Installation
+[batch]: https://github.com/SmallFishGUI/small_fish_gui/wiki/Batch-mode
+[coloc]: https://github.com/SmallFishGUI/small_fish_gui/wiki/Co%E2%80%90localization
+[detection]: https://github.com/SmallFishGUI/small_fish_gui/wiki/Detection
+[gstarted]: https://github.com/SmallFishGUI/small_fish_gui/wiki/Get-started
+[seg]: https://github.com/SmallFishGUI/small_fish_gui/wiki/Segmentation
+[interface]: https://github.com/SmallFishGUI/small_fish_gui/wiki/User-interface
+[mat]: https://github.com/SmallFishGUI/small_fish_gui/wiki/Materials
+[measures]: https://github.com/SmallFishGUI/small_fish_gui/wiki/Measurements-&-Quantification
