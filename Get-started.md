@@ -1,7 +1,7 @@
-[detection]: https://github.com/2Echoes/small_fish_gui/wiki/Detection
-[measures]: https://github.com/2Echoes/small_fish_gui/wiki/Measurements-&-Quantification
-[interface]: https://github.com/2Echoes/small_fish_gui/wiki/User-interface
-[segmentation]: https://github.com/2Echoes/small_fish_gui/wiki/Segmentation
+[detection]: https://github.com/SmallFishGUI/small_fish_gui/wiki/Detection
+[measures]: https://github.com/SmallFishGUI/small_fish_gui/wiki/Measurements-&-Quantification
+[interface]: https://github.com/SmallFishGUI/small_fish_gui/wiki/User-interface
+[segmentation]: https://github.com/SmallFishGUI/small_fish_gui/wiki/Segmentation
 
 # Contents
 1. [First analysis example](#1-first-analysis-example)  
@@ -25,11 +25,14 @@ Small fish will then try to map the dimension axis in the right order, this usua
 
 ![Mapping_menu](./illustrations/Ex1_mapping_menu.png)
 
-This will take you the detection parameter menu (the last one!) with a few prefilled parameters. First you can take notice that parameters in green are optional. For spot detection 3 parameters are critical : *voxel size*, *spot size*, *threshold*. First the voxel size parameter is the size of a voxel (pixel) in **nanometers**, then spot size is the expected size of a single molecule in nanometers. For difraction limited spot I would recommend to set it between the voxel size and 1.5 x voxel size values. Finally, the threshold value can be optional in which case the software will try to infer a threshold, contrary to voxel size and spot size values which are parameters directly infered from the image caracteristic the threshold value is user dependent and correctly setting it will determine the quality of the measurements. For this example let's leave out the threshold setting and go with the automatic setting instead tick the ***Interactive threshold selector***.
+This will take you the detection parameter menu with a few prefilled parameters.  
+First you can take notice that parameters in green are optional. For spot detection 3 parameters are critical : **voxel size**, **spot size**, **threshold**. First the voxel size parameter is the size of a voxel (pixel) in **nanometers**, then spot size is the expected size of a single molecule in nanometers. For difraction limited spot I would recommend to set it between the voxel size and 1.5 x voxel size values. Finally, the threshold value can be optional in which case the software will try to infer a threshold, contrary to voxel size and spot size values which are parameters directly infered from the image caracteristic the threshold value is user dependent and correctly setting it will determine the quality of the measurements.  
+For this example let's leave out the threshold setting and go with the automatic setting instead tick the ***Interactive threshold selector***.
 
 ![detection_parameter](./illustrations/Ex1_detection_parameters.png)
 
-The interactive threshold option will open a [*Napari*][interface] interface before quantification. In which you can try different threshold to find the one you find the most appropriate, you can also access the *filtered image* on which the threshold is applied. The filter applied on the image depends on both the voxel size and the spot size we previously set, for more insigth on the detection algorithm, check the [detection section][detection].
+The interactive threshold option will open a [*Napari*][interface] interface before quantification in which you can try different threshold and spot sizes to fine tune your detection parameters.  
+In this interface you can also access the *filtered image* on which the threshold is applied. The filter applied on the image depends on both the voxel size and the spot size we previously set, for more insigth on the detection algorithm, check the [detection section][detection].
 
 ![threshold_selection](./illustrations/Ex1_napari_threshold_selection.png)
 
