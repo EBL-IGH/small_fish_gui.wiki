@@ -119,7 +119,7 @@ Measures including **index distance** such as *index distance centrosome* are no
 Those 3 indexes are presented in ***Stueland M, Wang T, Park HY, Mili S. RDI Calculator: An Analysis Tool to Assess RNA Distributions in Cells. Sci Rep. 2019 Jun 4;9(1):8267. doi: 10.1038/s41598-019-44783-2. PMID: 31164708; PMCID: PMC6547641***. I chose to directly quote the paper for this description.  
 
 "The Polarization Index (PI) is calculated by identifying the centroid of the RNA signal and measuring its displacement from the centroid of the cell. This displacement is divided by the radius of gyration, calculated as the root-mean-square distance of all pixels to the centroid of the cell, in order to normalize the polarization to the size and elongation of the cell24."  
-$PI = \frac{\sqrt{(x_rna-x_cell)^2 + (y_rna-y_cell)^2}}{Rg_cell}$
+$PI = \frac{\sqrt{(x_{rna}-x_{cell})^2 + (y_{rna}-y_{cell})^2}}{Rg_{cell}}$
 
 
 ## 2. How to get the measurement you are looking for
