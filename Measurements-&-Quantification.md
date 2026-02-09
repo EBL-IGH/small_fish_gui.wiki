@@ -119,15 +119,17 @@ Measures including **index distance** such as *index distance centrosome* are no
 Those 3 indexes are presented in ***Stueland M, Wang T, Park HY, Mili S. RDI Calculator: An Analysis Tool to Assess RNA Distributions in Cells. Sci Rep. 2019 Jun 4;9(1):8267. doi: 10.1038/s41598-019-44783-2. PMID: 31164708; PMCID: PMC6547641***.  
 I chose to directly quote the paper for this description.  
 
-"The **Polarization Index (PI)** is calculated by identifying the centroid of the RNA signal and measuring its displacement from the centroid of the cell. This displacement is divided by the radius of gyration, calculated as the root-mean-square distance of all pixels to the centroid of the cell, in order to normalize the polarization to the size and elongation of the cell."  
+        "The **Polarization Index (PI)** is calculated by identifying the centroid of the RNA signal and measuring its displacement from the centroid of the cell. This displacement is divided by the radius of gyration, calculated as the root-mean-square distance of all pixels to the centroid of the cell, in order to normalize the polarization to the size and elongation of the cell."  
 
 $PI = \frac{\sqrt{(x_{rna}-x_{cell})^2 + (y_{rna}-y_{cell})^2}}{Rg_{cell}}$
 
 "where $x_{rna}$, $y_{rna}$ are the coordinates of the RNA centroid and $x_{cell}$, $y_{cell}$, are the coordinates of the centroid of the cell in the two dimensional image, and $Rg_{cell}$ is the radius of gyration. PI values increase with increased polarization of the RNA signal and with increased distance from the cell centroid."  
 
-To derive the **Dispersion Index (DI)**, the second moment of RNA pixel intensity positions relative to the centroid of the total RNA signal is calculated.  
+        "To derive the **Dispersion Index (DI)**, the second moment of RNA pixel intensity positions relative to the centroid of the total RNA signal is calculated."  
+        
+$\mu_2 = \sum_{ij}r^2_{ij} \frac{I_{ij}}{\sum_{ij}I_{ij}} $  
 
-$\mu_2 = \sum_{ij}r^2_{ij} \frac{I_{ij}}{\sum_{ij}I_{ij}} $
+"where $r_{ij}$ is the distance of the pixel (i,j) to the centroid of the RNA signal and I_{ij} is the intensity value of pixel (i,j) in the two dimensional image. To normalize for differences in cell morphology, the second moment of the RNA is divided by the second moment of a hypothetical uniform distribution, which is derived as the second moment of all pixels within the binary cell mask image. A completely diffuse RNA has a DI value of 1. The DI value of an RNA that is concentrated in any region within the cell is less than 1 and is inversely correlated with the degree of RNA concentration. An RNA that is distributed towards the cell periphery exhibits a DI value larger than 1, but this is affected by the degree of polarization."
 
 ## 2. How to get the measurement you are looking for
 
