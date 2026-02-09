@@ -71,6 +71,7 @@ Co-localization with Small Fish allows the user to quantifiy spatial proximity b
 
 Any time co-localization is tested the measurement of co-localization is taken both ways since testing the co-localization of a population of single molecule A with another population B is different than testing the population B with A (see illustration bellow).
 
+![Main menu example](./illustrations/colocalisation_illustration.png)
 **INSERT ILLUSTRATION OF TWO WAYS OF COLOCALIZATION**
 
 Co-localization is not actually a proper level to compute co-localization user needs to first perform at least 2 detection **with or without segmentation*. Then by selecting 2 acquisitions in [main menu](/User-interface.md) and launching co-localization a new measurement is performed. In the case when both selected acquisitions have cell level quantification a [cell to cell co-localization] measurement(#cell-to-cell-colocalization) is performed otherwise a [global co-localization](#global-colocalization) is performed.
