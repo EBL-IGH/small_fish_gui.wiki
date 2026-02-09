@@ -57,6 +57,8 @@ You can then use mouse wheel to zoom in or out of the picture, and to **slide ac
 
 Napari offers a possibility of more advanced projection while staying in 2D mode. To do so right-click on scroll bar allowing you to go through the z axis, in the pannel you can choose how many slices you want to include in your projection (above and below the viewed slice). By default napari will project using mean rule but you can choose individually on each layer the kind of projection you want.
 
+no projection             |  fish max proj and dapi mean proj
+:-------------------------:|:-------------------------:
 ![2D napari projections panel](./illustrations/2D%20view%20napari.png)|![2D max projection](./illustrations/3D%20view%20napari.png)
 
 
