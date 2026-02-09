@@ -73,7 +73,7 @@ Any time co-localization is tested the measurement of co-localization is taken b
 
 ![Main menu example](./illustrations/colocalisation_illustration.png)
 
-Co-localization is not actually a proper level to compute co-localization user needs to first perform at least 2 detection **with or without segmentation*. Then by selecting 2 acquisitions in [main menu](/User-interface.md) and launching co-localization a new measurement is performed. In the case when both selected acquisitions have cell level quantification a [cell to cell co-localization] measurement(#cell-to-cell-colocalization) is performed otherwise a [global co-localization](#global-colocalization) is performed.
+To perform co-localization you can either perform at least 2 detections or [load spot extraction](#single-molecule-level). In the case when both selected acquisitions have cell level quantification (i.e cells were segmented) a [cell to cell co-localization](#cell-to-cell-colocalization) is performed otherwise a [global co-localization](#global-colocalization) is performed.
 
 ### Global co-localization
 
@@ -83,9 +83,11 @@ When saving results an additional data file will be created namely ***global_col
 
 ### Cell to cell co-localization
 
-Cell to cell co-localization comes with a heavier data density which makes it a bit less comfortable to handle. First let's explain how cells are matched in the case of computing cell to cell co-localization with acquisition1 and acquisition2. Cells from acquisition1 and acquisition2 are matched using their *cell_id* since it corresponds to the value of the segmentation label in the cell. Therefore it is important to understand the software will **not check** if you are performing the co-localization test between two acquisitions **segmented identically**. Needless to say if you perform co-localization measurement with field of views in different spaces or if segmentation was not performed identically the measurement will be falsed.
+Cell to cell co-localization comes with a heavier data density which makes it a bit less comfortable to handle. First let's explain how cells are matched in the case of computing cell to cell co-localization with acquisition1 and acquisition2. Cells from acquisition1 and acquisition2 are matched using their *cell_id* which corresponds to the value of the segmentation label in the cell. Therefore it is important to understand the software will **not check** if you are performing the co-localization test between two acquisitions **segmented identically**. Needless to say if you perform co-localization measurement in different field of views or with different segmentation the measurements will be falsed.
 
-When cell to cell co-localization is computed an additional data file named ***cell2cell_coloc_result*** is created containing one line of measurements for each cell. **These cells can be linked to cell data file using *cell_id* and the *acquisition_id* (_1 or _2) to link to cell level quantification. This data frame contains also the the *colocalisation distance* used (see [Co-localization section](/Co‐localization.md)).
+When cell to cell co-localization is computed an additional data file named ***cell2cell_coloc_result*** is created containing one line of measurements for each cell. **These cells can be linked to cell data file using *cell_id* and the *acquisition_id* to link to cell level quantification. This data frame contains also the the *colocalisation distance* used (see [Co-localization section](/Co‐localization.md)).
+
+*Note : Data might be more comfortable to handle with one file per field of fiew in this case. To achieve this save results after testing all co-localization of interest for your fov and then click the reset button before moving on to next fov.*  
 
 
 ## Unique identifiers
@@ -99,6 +101,9 @@ When cell to cell co-localization is computed an additional data file named ***c
 ## 1. Measurements explanation
 
 ### Signal to noise ration (snr)
+
+Signal to noise measurement is performed using the metric from the **fish-quant** environnement. It aims at assessing the quality of specific signal confronted to background and is computed using the following formula :  
+$SNR = \frac{max(spot signal) - mean(background), std(background)}$
 
 ### Cell background
 
