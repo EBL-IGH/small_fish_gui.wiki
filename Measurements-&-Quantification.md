@@ -103,13 +103,24 @@ When cell to cell co-localization is computed an additional data file named ***c
 ### Signal to noise ration (snr)
 
 Signal to noise measurement is performed using the metric from the **fish-quant** environnement. It aims at assessing the quality of specific signal confronted to background and is computed using the following formula :  
+
 $SNR = \frac{max(spot signal) - mean(background)}{std(background)}$
 
 ### Cell background
 
+For snr computation and general quantification (i.e quantification without cell segmentation), is considered as cell background signal, signal which is find in a region twice as large as the spot radius around detected spots without including signal from spot (understand signal in spot radius). 
+
 ### index distance
 
+Measures including **index distance** such as *index distance centrosome* are normalised with the distance that would be expected if rna were uniformly distributed. In the case of centrosomal distance it means that the mean centrosomal distance is computed for the detected distribution and then divided by the mean of distance of each pixels in the cell.
+
 ### index polarization, dispertion and peripheral distribution
+
+Those 3 indexes are presented in ***Stueland M, Wang T, Park HY, Mili S. RDI Calculator: An Analysis Tool to Assess RNA Distributions in Cells. Sci Rep. 2019 Jun 4;9(1):8267. doi: 10.1038/s41598-019-44783-2. PMID: 31164708; PMCID: PMC6547641***. I chose to directly quote the paper for this description.  
+
+"The Polarization Index (PI) is calculated by identifying the centroid of the RNA signal and measuring its displacement from the centroid of the cell. This displacement is divided by the radius of gyration, calculated as the root-mean-square distance of all pixels to the centroid of the cell, in order to normalize the polarization to the size and elongation of the cell24."  
+$PI = \frac{\sqrt{(x_rna-x_cell)^2 + (y_rna-y_cell)^2}}{Rg_cell}$
+
 
 ## 2. How to get the measurement you are looking for
 
@@ -134,7 +145,6 @@ mean_pixel	| Mean pixel in fov| No | No  | **Measure**
 [**snr**_median](#signal-to-noise-ration-snr)	 | Median signal to noise ratio | No | No  | **Measure**
 [**snr**_mean](#signal-to-noise-ration-snr)	 | Mean signal to noise | No | No  | **Measure**
 [**snr**_std](#signal-to-noise-ration-snr)	 | Standard deviation of signal to noise | No | No  | **Measure**
-[**cell_medianbackground**_mean](#cell-background)	 | Mean value of signal in cells away from spots | No | No  | **Measure**
 [**cell_medianbackground**_std](#cell-background)	 | Median value of signal in cells away from spots | No | No  | **Measure**
 [**cell_meanbackground**_mean](#cell-background)	 | Mean value of signal in cells away from spots| No | No  | **Measure**
 [**cell_meanbackground**_std](#cell-background)	 | | No | No  | **Measure**
