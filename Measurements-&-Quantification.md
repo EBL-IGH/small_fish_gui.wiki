@@ -141,8 +141,6 @@ The **Peripheral Distribution Index (PDI)** is calculated similar to the dispers
 
 *See [quantification](#field-of-view-level) section*
 
-* **Distribution pooling** : TODO
-
 Measure | Explanation | Requires segmentation | Requires clustering | Type
  :--- | :---: | :---: | :---: | ---:
 acquisition_id | Unique identifier for field of views | No | No  | **Identifier**
