@@ -103,7 +103,7 @@ When cell to cell co-localization is computed an additional data file named ***c
 ### Signal to noise ration (snr)
 
 Signal to noise measurement is performed using the metric from the **fish-quant** environnement. It aims at assessing the quality of specific signal confronted to background and is computed using the following formula :  
-$SNR = \frac{max(spot signal) - mean(background), std(background)}$
+$SNR = \frac{max(spot signal) - mean(background)}{std(background)}$
 
 ### Cell background
 
