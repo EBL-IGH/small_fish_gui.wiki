@@ -132,7 +132,7 @@ $\mu_2 = \sum_{ij}r^2_{ij} \frac{I_{ij}}{\sum_{ij}I_{ij}} $
 "where $r_{ij}$ is the distance of the pixel (i,j) to the centroid of the RNA signal and $I_{ij}$ is the intensity value of pixel (i,j) in the two dimensional image. To normalize for differences in cell morphology, the second moment of the RNA is divided by the second moment of a hypothetical uniform distribution, which is derived as the second moment of all pixels within the binary cell mask image. A completely diffuse RNA has a DI value of 1. The DI value of an RNA that is concentrated in any region within the cell is less than 1 and is inversely correlated with the degree of RNA concentration. An RNA that is distributed towards the cell periphery exhibits a DI value larger than 1, but this is affected by the degree of polarization."
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/SmallFishGUI/small_fish_gui/main/illustrations/workflow_presentation.png" width="500" title="Fish_signal" alt="Fish signal">
+<img src="https://www.ncbi.nlm.nih.gov/core/lw/2.0/html/tileshop_pmc/tileshop_pmc_inline.html?title=Click%20on%20image%20to%20zoom&p=PMC3&id=6547641_41598_2019_44783_Fig2_HTML.jpg" width="500" title="Fish_signal" alt="Fish signal">
 </p>
 
 ## 2. How to get the measurement you are looking for
