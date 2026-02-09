@@ -51,7 +51,7 @@ Naparis comes with a 3D view which is very useful to evalute 3D detection on all
 You can then use mouse wheel to zoom in or out of the picture, and to **slide across the view you may press shift while using left click.**  
 2D view             |  3D view (maximum projection) (zoomed in)
 :-------------------------:|:-------------------------:
-![2D napari viewer](./illustrations/advanced_projection1.png)|![3D napari viewer](./illustrations/advanced_projection2.png)
+![2D napari projections panel](./illustrations/2D%20view%20napari.png)|![2D max projection](./illustrations/3D%20view%20napari.png)
 
 ### Advanced projections
 
@@ -59,7 +59,7 @@ Napari offers a possibility of more advanced projection while staying in 2D mode
 
 no projection             |  fish max proj and dapi mean proj
 :-------------------------:|:-------------------------:
-![2D napari projections panel](./illustrations/2D%20view%20napari.png)|![2D max projection](./illustrations/3D%20view%20napari.png)
+![2D napari viewer](./illustrations/advanced_projection1.png)|![3D napari viewer](./illustrations/advanced_projection2.png)
 
 
 ### Reading layers values
