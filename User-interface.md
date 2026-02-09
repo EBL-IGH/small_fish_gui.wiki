@@ -48,10 +48,16 @@ It should be auto mapped and it most likely doesn't need any change. However in 
 ### 3D rendering and maximum projection views
 
 Naparis comes with a 3D view which is very useful to evalute 3D detection on all z-slices in a glimpse. When enabling 3D view Napari will display a max projection of all z-slices, when left clicking user can modify the angle of visualisation allowing a proper 3D rendering. Altough, for spot quantification one can be used to evalute results based on MIPs, to do so you can simply enable the 3D mode and not change the angle of visualisation.   
-You can then use mouse wheel to zoom in or out of the picture, and to slide across the view you may press shift while using left click.  
+You can then use mouse wheel to zoom in or out of the picture, and to **slide across the view you may press shift while using left click.**  
 2D view             |  3D view (maximum projection) (zoomed in)
 :-------------------------:|:-------------------------:
-![2D napari viewer](./illustrations/2D%20view%20napari.png)|![3D napari viewer](./illustrations/3D%20view%20napari.png)
+![2D napari viewer](./illustrations/advanced_projection1.png)|![3D napari viewer](./illustrations/advanced_projection2.png)
+
+### Advanced projections
+
+Napari offers a possibility of more advanced projection while staying in 2D mode. To do so right-click on scroll bar allowing you to go through the z axis, in the pannel you can choose how many slices you want to include in your projection (above and below the viewed slice). By default napari will project using mean rule but you can choose individually on each layer the kind of projection you want.
+
+![2D napari projections panel](./illustrations/2D%20view%20napari.png)|![2D max projection](./illustrations/3D%20view%20napari.png)
 
 
 ### Reading layers values
@@ -102,6 +108,13 @@ To remove a cell from segmentation you must remove all its pixel from cytoplasm 
 ### Correct a cell
 
 To correct a cell you can use the brush or eraser tools by first selecting the layer you want to modify (*nucleus_label* or *cytoplasm_label*) and then modify it. By default the option *preserve labels* is enabled allowing you to modify only the label number that is currently selected, this option can be untick on the left of the viewer. Additionaly, When 3D rendering is disabled you can modify the *contour* parameter (default 0) to visualize the borders of segmentation instead of fully colored cells.
+
+### Dilatation / Erosion operations
+
+To increase or decrease the size of segmented nuclei or cytoplasm dilation and erosion buttons are available, to use them simply select any **label** layer and click on the dilatation or erosion button. An example of the operations is shown below outside the segmented label, in brown, is shown the dilatation result and inside, in pink, the erosion result.
+
+![Dilatation_erosion](./illustrations/Dilatation_erosion.png)
+
 
 ### Reset segmentation
 
