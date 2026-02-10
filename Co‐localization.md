@@ -5,17 +5,15 @@ Numerous measurement of co-localization between two fluorescent channel use spat
 
 **Note** : Even with a segmentation performed in 2D, if detection was performed in 3D the euclidian distance used will be 3D.
 
-#TODO : Add illustration  
-
 Note that when counting co-localization events between a population of single molecule A with a population B you might not have the same count than when couting co-localization events of population B with population A (see illustration).  
 
-#TODO : Add illustration
+![twoways_coloc_illut](./illustrations/colocalisation_illustration.png)
 
 **Finally**, performing co-localization with small fish will add a new table when saving results which will depend of wether segmentation was performed or not.
 
 # 2. When segmentation was not performed
 
-When segmentation was not performed Small fish is not able to discriminate events between cell and a global count is returned. Furthermore, co-localization rate is computed as the numbere of co-localizing single molecules divided with the total number of single molecule which can yield very different results from computing co-localization rates per cell and looking at the mean of the resulting distribution. This is useful to have a glimpse at co-localization behaviour without bothering to do cell segmentation however for statiscally relevant arguments one should perform segmentation.
+When segmentation was not performed Small fish is not able to discriminate events between cell and a global count is returned. Furthermore, co-localization rate is computed as the number of co-localizing single molecules divided with the total number of single molecule which can yield very different results from computing co-localization rates per cell and looking at the mean of the resulting distribution. This is useful to have a glimpse at co-localization behaviour without bothering to do cell segmentation however for statiscally relevant arguments one should perform segmentation.
 
 # 3. When segmentation was performed
 
