@@ -79,7 +79,7 @@ The algorithm will then try to compute more accurate estimation of single number
 * **beta** : Penalty for bright region detection, is applied as a multiplicative factor of the median spot intensity.
 * **gamma** : Multiplicative factor use to compute the gaussian kernel size:
     
-    $kernel\s size = \frac{\gamma spot\space radius}{voxel size}$
+    $kernel\space size = \frac{\gamma.spot\space radius}{voxel\space size}$
 
     We perform a large gaussian filter with such scale to estimate image background and remove it from original image. A large gamma increases the scale of the gaussian filter and smooth the estimated background. To decompose very large bright areas, a larger gamma should be set.
 .
@@ -103,5 +103,3 @@ In Small Fish all **core** and **directly reachable** points are considered as *
 # 4. Subpixel fitting
 
 ***There is currently not subpixel fitting implementation in Small Fish***, all single molecules are detected with to plus/minus one pixel precision.
-
-# 5. How Napari handles cluster modification
