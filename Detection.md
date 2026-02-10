@@ -79,7 +79,7 @@ The algorithm will then try to compute more accurate estimation of single number
 * **beta** : Penalty for bright region detection, is applied as a multiplicative factor of the median spot intensity.
 * **gamma** : Multiplicative factor use to compute the gaussian kernel size:
     
-    $kernel\s size = \frac{\gamma spot\s radius}{voxel size}$
+    $kernel\s size = \frac{\gamma spot\space radius}{voxel size}$
 
     We perform a large gaussian filter with such scale to estimate image background and remove it from original image. A large gamma increases the scale of the gaussian filter and smooth the estimated background. To decompose very large bright areas, a larger gamma should be set.
 .
