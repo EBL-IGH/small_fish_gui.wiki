@@ -31,7 +31,7 @@ An automatic threshold can be used to avoid user bias but the quality of this au
 
 To compute the automatic threshold the software will plot the number of single molecules detected versus the threshold used (see below). 
 
-2D view |  3D view (maximum projection) (zoomed in)
+Correct signal to noise ratio |  Bad signal to noise ratio
 :---------------------------------------------------: | :---------------------------------------------------:
 ![2D napari viewer](./illustrations/elbow_plot_ok.png)|![3D napari viewer](./illustrations/elbow_plot_ok.png)
 
