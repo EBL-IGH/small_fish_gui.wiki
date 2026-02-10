@@ -33,11 +33,13 @@ To compute the automatic threshold the software will plot the number of single m
 
 Correct signal to noise ratio |  Bad signal to noise ratio
 :---------------------------------------------------: | :---------------------------------------------------:
-![2D napari viewer](./illustrations/elbow_plot_ok.png)|![3D napari viewer](./illustrations/elbow_plot_ok.png)
+![good_elbow](./illustrations/elbow_plot_ok.png)|![bad_elbow](./illustrations/elbow_plot_ok.png)
 
 Logically the curve is always decreasing and should hit a critical threshold where all background points are already filtered leading to an inflexion point. The automatic threshold is set by detecting the curve's inflexion point. This point can be more or less well defined depending on the quality of your signal and the presence of different spot population (**i.e.** : single molecules and clusters). In the case where the user wants to use automatic threshold but is not satisfied with the result the **threshold penalty** parameter can be used and will act as a multiplicator of the automatic threshold.
 
-**TODO : Check if select inflexion points of lowest threshold or based on derivative value**
+Inflexion point is computed using a maximum distance rule. Let us consider the elbow curve going from A to B, assuming it does follow an elbow shape (L shape) the inflexion is the point farther from the AB segment.
+
+![elbow_plot_max_distance](./illustrations/elbow_plot_max_distance.png)
 
 ## Detection parameters
 
@@ -47,13 +49,13 @@ Logically the curve is always decreasing and should hit a critical threshold whe
 
 * **threshold penalty** : Multiplicative factor applied **only** when using automatic threshold. If blank set to 1.
 
-* **LoG kernel size** : **TODO**
+* **LoG kernel size** : Size of the LoG kernel. It equals the standard deviation (in pixels) used for the gaussian kernel (one for each dimension). One value per spatial dimension (zyx or yx dimensions). If it’s a scalar, the same standard deviation is applied to every dimensions. If None, we estimate it with the voxel size and spot radius.
 
-* **minimum distance** : **TODO**
+* **minimum distance** : Minimum distance (in pixels) between two spots we want to be able to detect separately. One value per spatial dimension (zyx or yx dimensions). If it’s a scalar, the same distance is applied to every dimensions. If None, we estimate it with the voxel size and spot radius.
 
 # 2. Dense region deconvolution
 
-If your image has dense bright regions the spot dection algorithm might yield an underestimated number of spots because of the size of the maximul filter ([see section 1](#1-single-molecule-detection)). In such a case you can use this algorithm to compute a more accurate estimation of single molecule numbers in dense regions. This algorithm is based on the detected spots and  3 user defined parameters : **alpha**, **beta**, **gamma**.
+If your image has dense bright regions the spot dection algorithm might yield an underestimated number of spots because of the size of the maximum filter ([see section 1](#1-single-molecule-detection)). In such a case you can use this algorithm to compute a more accurate estimation of single molecule numbers in dense regions. This algorithm is based on the detected spots and  3 user defined parameters : **alpha**, **beta**, **gamma**.
 
 ## Algorithm
 
@@ -63,22 +65,25 @@ First of all a Gaussian blur is applied to the image according to the **gamma** 
 
 To get the fitting parameters a **reference spot** is computed as the **alpha**-percentile of the spot distribution by default the median spot is taken as the reference spot (**i.e.** : alpha = 0.5)
 
-**INSERT REFERENCE SPOT IMAGE**
+![reference_spots](./illustrations/reference_spots.png)
 
 Then bright regions are detected as regions with at least 4 connected pixel above an intensity threshold. This threshold is defined with : 
 
 **Threshold = beta x median_intensity**  With *median_intesity* being the actual median intensity independently of **alpha** value.
 
-The algorithm will then try to compute more accurate estimation of single number in those bright regions by reconstructing the original signal using only the reference spot. At each iteration the algorithm will add one spot randomly in the bright region and compute a distance measure between the reconstructed and the original signal. As soon as this distance measure starts decreasing the last added spot will be removed and all the new spots are kept for the software quantification.
-
-**TODO : ADD HOW DISTANCE IS COMPUTED**
+The algorithm will then try to compute more accurate estimation of single number in those bright regions by reconstructing the original signal using only the reference spot. At each iteration the algorithm will add one spot randomly in the bright region and compute the residual sum square (RSS) between the reconstructed and the original signal. As soon as the RSS starts increasing the last added spot will be removed and all the new spots are kept for the software quantification.
 
 ## Parameters
 
 * **alpha** : Percentile for reference spot selection, float between 0 and 1.
 * **beta** : Penalty for bright region detection, is applied as a multiplicative factor of the median spot intensity.
-* **gamma** : Kernel size (px) of the Gaussian blur applied before dense regions deconvolution is performed.
-* **deconvolution kernel** : **TODO**
+* **gamma** : Multiplicative factor use to compute the gaussian kernel size:
+    
+    $kernel\s size = \frac{\gamma spot\s radius}{voxel size}$
+
+    We perform a large gaussian filter with such scale to estimate image background and remove it from original image. A large gamma increases the scale of the gaussian filter and smooth the estimated background. To decompose very large bright areas, a larger gamma should be set.
+.
+* **deconvolution kernel** : Standard deviation used for the gaussian kernel (one for each dimension), in pixel. If it’s a scalar, the same standard deviation is applied to every dimensions. If None, we estimate the kernel size from ‘spot_radius’, ‘voxel_size’ and ‘gamma’
 
 # 3. Density-based clustering algorithm for cluster detection
 
@@ -88,7 +93,7 @@ The idea for this algorithm is that each point having more than **min spot numbe
 
 In Small Fish all **core** and **directly reachable** points are considered as **clustered spots** and **outliers** as **free spots**. If you are using the clustering feature is it recommended to use the [dense region deconvolution algorithm](#2-dense-region-deconvolution) as well. 
 
-**TODO : ADD ILLUSTRATION**
+![DBSCAN_illut](./illustrations/DBSCAN_algo_illustration.png)
 
 ## Clustering parameters
 
