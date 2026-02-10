@@ -31,6 +31,7 @@ An automatic threshold can be used to avoid user bias but the quality of this au
 
 To compute the automatic threshold the software will plot the number of single molecules detected versus the threshold used (see below). 
 
+:---: | :---:
 ![2D napari viewer](./illustrations/elbow_plot_ok.png)|![3D napari viewer](./illustrations/elbow_plot_ok.png)
 
 Logically the curve is always decreasing and should hit a critical threshold where all background points are already filtered leading to an inflexion point. The automatic threshold is set by detecting the curve's inflexion point. This point can be more or less well defined depending on the quality of your signal and the presence of different spot population (**i.e.** : single molecules and clusters). In the case where the user wants to use automatic threshold but is not satisfied with the result the **threshold penalty** parameter can be used and will act as a multiplicator of the automatic threshold.
